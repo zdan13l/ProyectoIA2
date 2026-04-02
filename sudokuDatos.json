@@ -1,0 +1,5698 @@
+{
+  "tablero_inicial": [
+    [
+      0,
+      0,
+      3,
+      0,
+      2,
+      0,
+      6,
+      0,
+      0
+    ],
+    [
+      9,
+      0,
+      0,
+      3,
+      0,
+      5,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      8,
+      0,
+      6,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      8,
+      1,
+      0,
+      2,
+      9,
+      0,
+      0
+    ],
+    [
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8
+    ],
+    [
+      0,
+      0,
+      6,
+      7,
+      0,
+      8,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      6,
+      0,
+      9,
+      5,
+      0,
+      0
+    ],
+    [
+      8,
+      0,
+      0,
+      2,
+      0,
+      3,
+      0,
+      0,
+      9
+    ],
+    [
+      0,
+      0,
+      5,
+      0,
+      1,
+      0,
+      3,
+      0,
+      0
+    ]
+  ],
+  "algoritmos": {
+    "fuerzaBruta": {
+      "nombre": "Fuerza Bruta",
+      "exito": true,
+      "solucion": [
+        [
+          4,
+          8,
+          3,
+          9,
+          2,
+          1,
+          6,
+          5,
+          7
+        ],
+        [
+          9,
+          6,
+          7,
+          3,
+          4,
+          5,
+          8,
+          2,
+          1
+        ],
+        [
+          2,
+          5,
+          1,
+          8,
+          7,
+          6,
+          4,
+          9,
+          3
+        ],
+        [
+          5,
+          4,
+          8,
+          1,
+          3,
+          2,
+          9,
+          7,
+          6
+        ],
+        [
+          7,
+          2,
+          9,
+          5,
+          6,
+          4,
+          1,
+          3,
+          8
+        ],
+        [
+          1,
+          3,
+          6,
+          7,
+          9,
+          8,
+          2,
+          4,
+          5
+        ],
+        [
+          3,
+          7,
+          2,
+          6,
+          8,
+          9,
+          5,
+          1,
+          4
+        ],
+        [
+          8,
+          1,
+          4,
+          2,
+          5,
+          3,
+          7,
+          6,
+          9
+        ],
+        [
+          6,
+          9,
+          5,
+          4,
+          1,
+          7,
+          3,
+          8,
+          2
+        ]
+      ],
+      "tiempoMS": 0.7004,
+      "pasosTotal": 351,
+      "asignaciones": 200,
+      "retrocesos": 151,
+      "eficiencia%": 57.0,
+      "pasos": [
+        {
+          "fila": 0,
+          "columna": 0,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 6,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 6,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 6,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 1,
+          "columna": 7,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 2,
+          "columna": 0,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 2,
+          "columna": 1,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 2,
+          "columna": 4,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 2,
+          "columna": 7,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 2,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 2,
+          "columna": 7,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 2,
+          "columna": 8,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 0,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 0,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 6,
+          "columna": 8,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 7,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 7,
+          "columna": 2,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 7,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 7,
+          "columna": 6,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 7,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 8,
+          "columna": 0,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 8,
+          "columna": 1,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 8,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 8,
+          "columna": 5,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 8,
+          "columna": 7,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        },
+        {
+          "fila": 8,
+          "columna": 8,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "fuerza_bruta"
+        }
+      ]
+    },
+    "backtracking": {
+      "nombre": "Backtracking Básico",
+      "exito": true,
+      "solucion": [
+        [
+          4,
+          8,
+          3,
+          9,
+          2,
+          1,
+          6,
+          5,
+          7
+        ],
+        [
+          9,
+          6,
+          7,
+          3,
+          4,
+          5,
+          8,
+          2,
+          1
+        ],
+        [
+          2,
+          5,
+          1,
+          8,
+          7,
+          6,
+          4,
+          9,
+          3
+        ],
+        [
+          5,
+          4,
+          8,
+          1,
+          3,
+          2,
+          9,
+          7,
+          6
+        ],
+        [
+          7,
+          2,
+          9,
+          5,
+          6,
+          4,
+          1,
+          3,
+          8
+        ],
+        [
+          1,
+          3,
+          6,
+          7,
+          9,
+          8,
+          2,
+          4,
+          5
+        ],
+        [
+          3,
+          7,
+          2,
+          6,
+          8,
+          9,
+          5,
+          1,
+          4
+        ],
+        [
+          8,
+          1,
+          4,
+          2,
+          5,
+          3,
+          7,
+          6,
+          9
+        ],
+        [
+          6,
+          9,
+          5,
+          4,
+          1,
+          7,
+          3,
+          8,
+          2
+        ]
+      ],
+      "tiempoMS": 0.7332,
+      "pasosTotal": 351,
+      "asignaciones": 200,
+      "retrocesos": 151,
+      "eficiencia%": 57.0,
+      "pasos": [
+        {
+          "fila": 0,
+          "columna": 0,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 6,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 6,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 6,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 1,
+          "columna": 7,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 2,
+          "columna": 0,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 2,
+          "columna": 1,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 2,
+          "columna": 4,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 2,
+          "columna": 7,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 2,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 2,
+          "columna": 7,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 2,
+          "columna": 8,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 0,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 0,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 0,
+          "tipo": "deshacer",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 6,
+          "columna": 8,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 7,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 7,
+          "columna": 2,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 7,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 7,
+          "columna": 6,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 7,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 8,
+          "columna": 0,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 8,
+          "columna": 1,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 8,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 8,
+          "columna": 5,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 8,
+          "columna": 7,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        },
+        {
+          "fila": 8,
+          "columna": 8,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "backtracking"
+        }
+      ]
+    },
+    "forwardChecking": {
+      "nombre": "Backtracking + FC + MRV",
+      "exito": true,
+      "solucion": [
+        [
+          4,
+          8,
+          3,
+          9,
+          2,
+          1,
+          6,
+          5,
+          7
+        ],
+        [
+          9,
+          6,
+          7,
+          3,
+          4,
+          5,
+          8,
+          2,
+          1
+        ],
+        [
+          2,
+          5,
+          1,
+          8,
+          7,
+          6,
+          4,
+          9,
+          3
+        ],
+        [
+          5,
+          4,
+          8,
+          1,
+          3,
+          2,
+          9,
+          7,
+          6
+        ],
+        [
+          7,
+          2,
+          9,
+          5,
+          6,
+          4,
+          1,
+          3,
+          8
+        ],
+        [
+          1,
+          3,
+          6,
+          7,
+          9,
+          8,
+          2,
+          4,
+          5
+        ],
+        [
+          3,
+          7,
+          2,
+          6,
+          8,
+          9,
+          5,
+          1,
+          4
+        ],
+        [
+          8,
+          1,
+          4,
+          2,
+          5,
+          3,
+          7,
+          6,
+          9
+        ],
+        [
+          6,
+          9,
+          5,
+          4,
+          1,
+          7,
+          3,
+          8,
+          2
+        ]
+      ],
+      "tiempoMS": 1.4784,
+      "pasosTotal": 49,
+      "asignaciones": 49,
+      "retrocesos": 0,
+      "eficiencia%": 100.0,
+      "pasos": [
+        {
+          "fila": 4,
+          "columna": 5,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 4,
+          "columna": 2,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 4,
+          "columna": 3,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 4,
+          "columna": 6,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 7,
+          "columna": 6,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 1,
+          "columna": 6,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 6,
+          "columna": 8,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 7,
+          "columna": 2,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 1,
+          "columna": 2,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 1,
+          "columna": 4,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 0,
+          "columna": 3,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 1,
+          "columna": 7,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 1,
+          "columna": 1,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 2,
+          "columna": 4,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 0,
+          "columna": 5,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 6,
+          "columna": 4,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 6,
+          "columna": 7,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 6,
+          "columna": 0,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 6,
+          "columna": 1,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 7,
+          "columna": 1,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 7,
+          "columna": 4,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 7,
+          "columna": 7,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 4,
+          "columna": 7,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 4,
+          "columna": 1,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 2,
+          "columna": 1,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 0,
+          "columna": 0,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 0,
+          "columna": 1,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 2,
+          "columna": 0,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 2,
+          "columna": 7,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 2,
+          "columna": 8,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 3,
+          "columna": 0,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 4,
+          "columna": 4,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 3,
+          "columna": 4,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 3,
+          "columna": 1,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 3,
+          "columna": 7,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 0,
+          "columna": 7,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 0,
+          "columna": 8,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 3,
+          "columna": 8,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 5,
+          "columna": 0,
+          "valor": 1,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 5,
+          "columna": 1,
+          "valor": 3,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 5,
+          "columna": 4,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 5,
+          "columna": 7,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 5,
+          "columna": 8,
+          "valor": 5,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 8,
+          "columna": 0,
+          "valor": 6,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 8,
+          "columna": 1,
+          "valor": 9,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 8,
+          "columna": 3,
+          "valor": 4,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 8,
+          "columna": 5,
+          "valor": 7,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 8,
+          "columna": 7,
+          "valor": 8,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        },
+        {
+          "fila": 8,
+          "columna": 8,
+          "valor": 2,
+          "tipo": "asignar",
+          "algoritmo": "forward_checking"
+        }
+      ]
+    }
+  }
+}
