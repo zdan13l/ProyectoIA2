@@ -1,904 +1,2035 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sudoku CSP — Proyecto IA · Javeriana</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#080b11;--surf:#0f1420;--card:#141926;--border:#1e2740;--border2:#2a3555;
-  --acc:#4f8ef7;--acc2:#7c3aed;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;
-  --text:#dde4f0;--muted:#5a6a8a;
-  --mono:'Space Mono',monospace;--sans:'Sora',sans-serif;--r:10px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> Sudoku - Proyecto IA </title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-/* SECTION LABELS */
-.sw{padding:0 28px 28px;max-width:1260px;margin:0 auto}
-.slr{display:flex;align-items:center;gap:14px;padding:22px 0 12px}
-.sln{width:32px;height:32px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.72rem;font-weight:700;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
-.slt .st{font-size:.88rem;font-weight:700} .slt .ss{font-size:.7rem;color:var(--muted);margin-top:1px}
-.slln{flex:1;height:1px;background:var(--border)}
+    <style>
+      :root {
+        --bg: #080b11;
+        --surf: #0f1420;
+        --card: #141926;
+        --border: #1e2740;
+        --border2: #2a3555;
+        --acc: #4f8ef7;
+        --acc2: #7c3aed;
+        --green: #22c55e;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --text: #dde4f0;
+        --muted: #5a6a8a;
+        --mono: "Space Mono", monospace;
+        --sans: "Sora", sans-serif;
+        --r: 10px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        min-height: 100vh;
+      }
 
-/* HEADER */
-header{background:linear-gradient(135deg,#0b0f1c,#121a30);border-bottom:1px solid var(--border);padding:16px 28px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100}
-.hlogo{width:40px;height:40px;border-radius:9px;flex-shrink:0;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;font-family:var(--mono);color:#fff}
-header h1{font-size:.95rem;font-weight:700;line-height:1.3} header p{font-size:.67rem;color:var(--muted);margin-top:1px}
-.htag{margin-left:auto;padding:4px 12px;border-radius:20px;background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.25);color:var(--acc);font-size:.62rem;font-family:var(--mono);white-space:nowrap}
+      /* HEADER */
+      header {
+        background: linear-gradient(135deg, #0b0f1c, #121a30);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 28px;
+        text-align: center;
+      }
+      header h1 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 4px;
+      }
+      header p {
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
 
-/* NAV */
-.nav{display:flex;gap:6px;padding:12px 28px;overflow-x:auto;border-bottom:1px solid var(--border);background:var(--surf)}
-.navp{padding:5px 12px;border-radius:20px;font-size:.64rem;font-family:var(--mono);border:1px solid var(--border);color:var(--muted);background:transparent;cursor:pointer;white-space:nowrap;transition:all .2s;text-decoration:none}
-.navp:hover{border-color:var(--acc);color:var(--text)}
+      /* NAV CENTRADO */
+      .nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 14px 28px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surf);
+      }
+      .navp {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.65rem;
+        font-family: var(--mono);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s;
+        text-decoration: none;
+      }
+      .navp:hover {
+        border-color: var(--acc);
+        color: var(--text);
+      }
 
-/* CARD */
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px}
-.ct{font-size:.62rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:11px;display:flex;align-items:center;gap:6px}
-.ct b{color:var(--acc)}
+      /* SECTION LABELS */
+      .sw {
+        padding: 0 28px 32px;
+        max-width: 1260px;
+        margin: 0 auto;
+      }
+      .slr {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 24px 0 13px;
+      }
+      .sln {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--acc), var(--acc2));
+        color: #fff;
+      }
+      .slt .st {
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+      .slt .ss {
+        font-size: 0.7rem;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+      .slln {
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
 
-/* GRIDS */
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.gc{display:grid;grid-template-columns:410px 1fr;gap:18px;align-items:start}
-@media(max-width:920px){.g2,.g3,.gc{grid-template-columns:1fr}}
+      /* CARD */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        padding: 18px;
+      }
+      .ct {
+        font-size: 0.62rem;
+        font-family: var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        margin-bottom: 11px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .ct b {
+        color: var(--acc);
+      }
 
-/* ALGO TABS */
-.atabs{display:flex;gap:8px;flex-wrap:wrap}
-.abtn{flex:1;min-width:150px;background:var(--surf);border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:.68rem;padding:10px 13px;border-radius:8px;cursor:pointer;transition:all .2s;text-align:left}
-.abtn:hover{border-color:var(--acc);color:var(--text)}
-.abtn.active{background:rgba(79,142,247,.09);border-color:var(--acc);color:var(--acc)}
-.abtn .an{font-weight:700;display:block;margin-bottom:3px;font-size:.72rem}
-.abtn .as{font-size:.59rem;opacity:.65;line-height:1.5}
+      /* GRIDS */
+      .g2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .g3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 14px;
+      }
+      .gc {
+        display: grid;
+        grid-template-columns: 410px 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 920px) {
+        .g2,
+        .g3,
+        .gc {
+          grid-template-columns: 1fr;
+        }
+      }
 
-/* BOARD */
-.bout{display:flex;flex-direction:column;align-items:center;gap:11px;width:100%}
-.board{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;padding:8px;background:#141d2f;border-radius:9px;border:2px solid var(--border2);width:100%;max-width:400px;aspect-ratio:1}
-.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:clamp(10px,2vw,16px);font-weight:700;border-radius:3px;background:#0c1018;color:var(--muted);transition:background .12s,color .12s,transform .1s;user-select:none}
-.cell.br{border-right:2px solid #253048!important} .cell.bb{border-bottom:2px solid #253048!important}
-.cell.fixed{background:#18223a;color:var(--text)}
-.cell.filled{background:#122848;color:var(--acc);animation:pop .15s ease}
-.cell.undone{background:#28131a;color:var(--red);animation:fr .15s ease}
-.cell.solved{background:#0f2218;color:var(--green)}
-.cell.hl{outline:2px solid var(--acc);outline-offset:-1px}
-@keyframes pop{0%{transform:scale(.8);opacity:.4}60%{transform:scale(1.1)}100%{transform:scale(1)}}
-@keyframes fr{0%{transform:scale(1.05)}100%{transform:scale(1)}}
+      /* ALGO TABS */
+      .atabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .abtn {
+        flex: 1;
+        min-width: 150px;
+        background: var(--surf);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        padding: 10px 13px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: left;
+      }
+      .abtn:hover {
+        border-color: var(--acc);
+        color: var(--text);
+      }
+      .abtn.active {
+        background: rgba(79, 142, 247, 0.09);
+        border-color: var(--acc);
+        color: var(--acc);
+      }
+      .abtn .an {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 3px;
+        font-size: 0.72rem;
+      }
+      .abtn .as {
+        font-size: 0.59rem;
+        opacity: 0.65;
+        line-height: 1.5;
+      }
 
-/* CONTROLS */
-.crow{display:flex;gap:8px;flex-wrap:wrap;width:100%;max-width:400px;justify-content:center}
-.btn{flex:1;min-width:80px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:var(--mono);font-size:.68rem;cursor:pointer;transition:all .2s;font-weight:700;background:transparent;color:var(--muted)}
-.btn:hover{border-color:var(--acc);color:var(--text)}
-.btn-p{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn-p:hover{background:#3b7de0} .btn:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
-.srow{display:flex;align-items:center;gap:9px;width:100%;max-width:400px;font-size:.62rem;color:var(--muted);font-family:var(--mono)}
-input[type=range]{flex:1;accent-color:var(--acc);cursor:pointer}
-.pw{width:100%;max-width:400px;background:var(--surf);border-radius:3px;height:3px;overflow:hidden}
-.pb{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0%;transition:width .08s}
-.sbadge{font-family:var(--mono);font-size:.65rem;padding:5px 13px;border-radius:20px;border:1px solid var(--border);background:var(--surf);color:var(--muted)}
-.sbadge.run{border-color:var(--acc);color:var(--acc);background:rgba(79,142,247,.07)}
-.sbadge.done{border-color:var(--green);color:var(--green);background:rgba(34,197,94,.07)}
+      /* BOARD */
+      .bout {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 11px;
+        width: 100%;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: 2px;
+        padding: 8px;
+        background: #141d2f;
+        border-radius: 9px;
+        border: 2px solid var(--border2);
+        width: 100%;
+        max-width: 400px;
+        aspect-ratio: 1;
+      }
+      .cell {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: clamp(10px, 2vw, 16px);
+        font-weight: 700;
+        border-radius: 3px;
+        background: #0c1018;
+        color: var(--muted);
+        transition:
+          background 0.12s,
+          color 0.12s,
+          transform 0.1s;
+        user-select: none;
+      }
+      .cell.br {
+        border-right: 2px solid #253048 !important;
+      }
+      .cell.bb {
+        border-bottom: 2px solid #253048 !important;
+      }
+      .cell.fixed {
+        background: #18223a;
+        color: var(--text);
+      }
+      .cell.filled {
+        background: #122848;
+        color: var(--acc);
+        animation: pop 0.15s ease;
+      }
+      .cell.undone {
+        background: #28131a;
+        color: var(--red);
+        animation: fr 0.15s ease;
+      }
+      .cell.solved {
+        background: #0f2218;
+        color: var(--green);
+      }
+      .cell.hl {
+        outline: 2px solid var(--acc);
+        outline-offset: -1px;
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0.8);
+          opacity: 0.4;
+        }
+        60% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @keyframes fr {
+        0% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
 
-/* STATS */
-.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sbox{background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:11px}
-.slbl{font-size:.56rem;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
-.sval{font-size:1.2rem;font-weight:700;font-family:var(--mono);color:var(--text);margin-top:2px}
-.sval.a{color:var(--acc)} .sval.g{color:var(--green)} .sval.am{color:var(--amber)}
+      /* CONTROLS */
+      .crow {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 400px;
+        justify-content: center;
+      }
+      .btn {
+        flex: 1;
+        min-width: 80px;
+        padding: 9px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 700;
+        background: transparent;
+        color: var(--muted);
+      }
+      .btn:hover {
+        border-color: var(--acc);
+        color: var(--text);
+      }
+      .btn-p {
+        background: var(--acc);
+        border-color: var(--acc);
+        color: #fff;
+      }
+      .btn-p:hover {
+        background: #3b7de0;
+      }
+      .btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+      .srow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        max-width: 400px;
+        font-size: 0.62rem;
+        color: var(--muted);
+        font-family: var(--mono);
+      }
+      input[type="range"] {
+        flex: 1;
+        accent-color: var(--acc);
+        cursor: pointer;
+      }
+      .pw {
+        width: 100%;
+        max-width: 400px;
+        background: var(--surf);
+        border-radius: 3px;
+        height: 3px;
+        overflow: hidden;
+      }
+      .pb {
+        height: 100%;
+        background: linear-gradient(90deg, var(--acc), var(--acc2));
+        width: 0%;
+        transition: width 0.08s;
+      }
+      .sbadge {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        padding: 5px 13px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        background: var(--surf);
+        color: var(--muted);
+      }
+      .sbadge.run {
+        border-color: var(--acc);
+        color: var(--acc);
+        background: rgba(79, 142, 247, 0.07);
+      }
+      .sbadge.done {
+        border-color: var(--green);
+        color: var(--green);
+        background: rgba(34, 197, 94, 0.07);
+      }
 
-/* LOG */
-.log{height:155px;overflow-y:auto;background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:8px;font-family:var(--mono);font-size:.6rem;color:var(--muted)}
-.le{padding:1px 0;border-bottom:1px solid rgba(255,255,255,.025)}
-.la{color:#60a5fa} .lu{color:#f87171} .ld{color:#34d399}
+      /* STATS */
+      .sgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .sbox {
+        background: var(--surf);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 11px;
+      }
+      .slbl {
+        font-size: 0.56rem;
+        color: var(--muted);
+        font-family: var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .sval {
+        font-size: 1.2rem;
+        font-weight: 700;
+        font-family: var(--mono);
+        color: var(--text);
+        margin-top: 2px;
+      }
+      .sval.a {
+        color: var(--acc);
+      }
+      .sval.g {
+        color: var(--green);
+      }
+      .sval.am {
+        color: var(--amber);
+      }
 
-/* JSON UPLOAD ZONE */
-.upload-zone{
-  border:2px dashed var(--border2);border-radius:var(--r);padding:28px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:10px;cursor:pointer;transition:all .25s;background:var(--surf);
-  text-align:center;
-}
-.upload-zone:hover,.upload-zone.drag{border-color:var(--acc);background:rgba(79,142,247,.05)}
-.upload-zone.loaded{border-color:var(--green);background:rgba(34,197,94,.05)}
-.upload-icon{font-size:2rem}
-.upload-lbl{font-size:.78rem;font-weight:600;color:var(--text)}
-.upload-sub{font-size:.65rem;color:var(--muted);font-family:var(--mono)}
-.upload-btn{padding:7px 18px;background:var(--acc);border:none;border-radius:7px;color:#fff;font-family:var(--mono);font-size:.68rem;font-weight:700;cursor:pointer;transition:background .2s}
-.upload-btn:hover{background:#3b7de0}
-.json-info{display:none;flex-direction:column;gap:6px;width:100%;margin-top:4px}
-.json-info.show{display:flex}
-.jrow{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:7px;padding:8px 12px}
-.jrow-lbl{font-size:.62rem;font-family:var(--mono);color:var(--muted)}
-.jrow-val{font-size:.7rem;font-family:var(--mono);color:var(--green);font-weight:700}
-.warn-box{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:10px 13px;font-size:.67rem;color:var(--amber);font-family:var(--mono);line-height:1.6;display:none}
-.warn-box.show{display:block}
+      /* LOG */
+      .log {
+        height: 155px;
+        overflow-y: auto;
+        background: var(--surf);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        color: var(--muted);
+      }
+      .le {
+        padding: 1px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.025);
+      }
+      .la {
+        color: #60a5fa;
+      }
+      .lu {
+        color: #f87171;
+      }
+      .ld {
+        color: #34d399;
+      }
 
-/* COMPARE */
-.ci{background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:11px 13px;margin-bottom:8px}
-.ci:last-child{margin-bottom:0}
-.ci.act{border-color:var(--acc);background:rgba(79,142,247,.04)}
-.ci-n{font-size:.65rem;font-family:var(--mono);color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-.ci-bw{height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:5px}
-.ci-b{height:100%;border-radius:4px;transition:width .6s ease}
-.ci-nums{display:flex;justify-content:space-between;font-size:.58rem;font-family:var(--mono);color:var(--muted)}
+      /* UPLOAD */
+      .upload-zone {
+        border: 2px dashed var(--border2);
+        border-radius: var(--r);
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: all 0.25s;
+        background: var(--surf);
+        text-align: center;
+      }
+      .upload-zone:hover,
+      .upload-zone.drag {
+        border-color: var(--acc);
+        background: rgba(79, 142, 247, 0.05);
+      }
+      .upload-zone.loaded {
+        border-color: var(--green);
+        background: rgba(34, 197, 94, 0.04);
+      }
+      .upload-icon {
+        font-size: 2rem;
+      }
+      .upload-lbl {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .upload-sub {
+        font-size: 0.65rem;
+        color: var(--muted);
+        font-family: var(--mono);
+      }
+      .upload-btn {
+        padding: 7px 18px;
+        background: var(--acc);
+        border: none;
+        border-radius: 7px;
+        color: #fff;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .upload-btn:hover {
+        background: #3b7de0;
+      }
+      .json-info {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        width: 100%;
+        margin-top: 6px;
+      }
+      .json-info.show {
+        display: flex;
+      }
+      .jrow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 8px 12px;
+      }
+      .jrow-lbl {
+        font-size: 0.62rem;
+        font-family: var(--mono);
+        color: var(--muted);
+      }
+      .jrow-val {
+        font-size: 0.7rem;
+        font-family: var(--mono);
+        color: var(--green);
+        font-weight: 700;
+      }
 
-/* METRICS TABLE */
-.mt{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.65rem}
-.mt th{text-align:left;padding:7px 10px;font-size:.57rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--border2);font-weight:400}
-.mt td{padding:8px 10px;border-bottom:1px solid var(--border)}
-.mt tr:last-child td{border-bottom:none} .mt tr:hover td{background:rgba(255,255,255,.02)}
-.badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:.57rem;font-weight:700}
-.bb{background:rgba(34,197,94,.13);color:var(--green);border:1px solid rgba(34,197,94,.28)}
-.bm{background:rgba(245,158,11,.1);color:var(--amber);border:1px solid rgba(245,158,11,.22)}
-.bn{background:rgba(100,116,139,.09);color:var(--muted);border:1px solid var(--border)}
+      /* MODE TOGGLE */
+      .mode-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .mode-btn {
+        padding: 6px 14px;
+        border-radius: 7px;
+        font-size: 0.65rem;
+        font-family: var(--mono);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 700;
+      }
+      .mode-btn:hover {
+        border-color: var(--acc);
+        color: var(--text);
+      }
+      .mode-btn.active {
+        background: rgba(79, 142, 247, 0.1);
+        border-color: var(--acc);
+        color: var(--acc);
+      }
+      .mode-lbl {
+        font-size: 0.65rem;
+        font-family: var(--mono);
+        color: var(--muted);
+      }
 
-/* ANALYSIS */
-.ahero{background:linear-gradient(135deg,#0f1728,#141f35);border:1px solid var(--border2);border-radius:var(--r);padding:22px;position:relative;overflow:hidden;margin-bottom:14px}
-.ahero::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(79,142,247,.1),transparent 70%)}
-.ig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-@media(max-width:700px){.ig{grid-template-columns:1fr}}
-.ins{background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:14px}
-.ins-ico{font-size:1.4rem;margin-bottom:8px}
-.ins-t{font-size:.73rem;font-weight:700;margin-bottom:5px}
-.ins-b{font-size:.68rem;color:var(--muted);line-height:1.65}
+      /* COMPARE */
+      .ci {
+        background: var(--surf);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 11px 13px;
+        margin-bottom: 8px;
+      }
+      .ci:last-child {
+        margin-bottom: 0;
+      }
+      .ci.act {
+        border-color: var(--acc);
+        background: rgba(79, 142, 247, 0.04);
+      }
+      .ci-n {
+        font-size: 0.65rem;
+        font-family: var(--mono);
+        color: var(--muted);
+        margin-bottom: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .ci-bw {
+        height: 7px;
+        background: var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 5px;
+      }
+      .ci-b {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.6s ease;
+      }
+      .ci-nums {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.58rem;
+        font-family: var(--mono);
+        color: var(--muted);
+      }
 
-/* ALGO DETAIL */
-.adg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
-@media(max-width:800px){.adg{grid-template-columns:1fr}}
-.adc{background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:15px}
-.adc.fb{border-top:3px solid #4f8ef7} .adc.bt{border-top:3px solid #a855f7} .adc.fc{border-top:3px solid #22c55e}
-.adt{font-size:.76rem;font-weight:700;margin-bottom:3px}
-.adtag{font-size:.58rem;font-family:var(--mono);color:var(--muted);margin-bottom:9px}
-.adb{font-size:.68rem;color:var(--muted);line-height:1.65}
-.pro-con{margin-top:9px}
-.pro-lbl{font-size:.59rem;font-family:var(--mono);margin-bottom:3px}
-.pro-lbl.g{color:var(--green)} .pro-lbl.r{color:var(--red)}
-.adli{font-size:.66rem;color:var(--muted);line-height:1.75}
+      /* METRICS TABLE */
+      .mt {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: var(--mono);
+        font-size: 0.65rem;
+      }
+      .mt th {
+        text-align: left;
+        padding: 7px 10px;
+        font-size: 0.57rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        border-bottom: 1px solid var(--border2);
+        font-weight: 400;
+      }
+      .mt td {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      .mt tr:last-child td {
+        border-bottom: none;
+      }
+      .mt tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 20px;
+        font-size: 0.57rem;
+        font-weight: 700;
+      }
+      .bb {
+        background: rgba(34, 197, 94, 0.13);
+        color: var(--green);
+        border: 1px solid rgba(34, 197, 94, 0.28);
+      }
+      .bm {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--amber);
+        border: 1px solid rgba(245, 158, 11, 0.22);
+      }
+      .bn {
+        background: rgba(100, 116, 139, 0.09);
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
 
-/* PSEUDOCODE */
-.pseudo{background:#090d14;border:1px solid var(--border);border-radius:8px;padding:13px;font-family:var(--mono);font-size:.62rem;line-height:1.85;color:#7a90b0;overflow-x:auto;white-space:pre}
-.pk{color:#6b9be8} .pf{color:#34d399} .pc{color:#3d4f6a;font-style:italic}
+      /* ANALYSIS HERO */
+      .ahero {
+        background: linear-gradient(135deg, #0f1728, #141f35);
+        border: 1px solid var(--border2);
+        border-radius: var(--r);
+        padding: 22px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .ahero::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(79, 142, 247, 0.1),
+          transparent 70%
+        );
+      }
 
-/* SCROLLBAR */
-::-webkit-scrollbar{width:4px;height:4px} ::-webkit-scrollbar-track{background:var(--surf)} ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
-.cell.editable:hover{outline:1px solid var(--acc)}
+      /* INSIGHTS */
+      .ig {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 700px) {
+        .ig {
+          grid-template-columns: 1fr;
+        }
+      }
+      .ins {
+        background: var(--surf);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px;
+      }
+      .ins-ico {
+        font-size: 1.4rem;
+        margin-bottom: 8px;
+      }
+      .ins-t {
+        font-size: 0.73rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+      .ins-b {
+        font-size: 0.68rem;
+        color: var(--muted);
+        line-height: 1.65;
+      }
 
-/* MODE TOGGLE */
-.mode-row{display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
-.mode-btn{padding:6px 14px;border-radius:7px;font-size:.65rem;font-family:var(--mono);border:1px solid var(--border);color:var(--muted);background:transparent;cursor:pointer;transition:all .2s;font-weight:700}
-.mode-btn:hover{border-color:var(--acc);color:var(--text)}
-.mode-btn.active{background:rgba(79,142,247,.1);border-color:var(--acc);color:var(--acc)}
-.mode-lbl{font-size:.65rem;font-family:var(--mono);color:var(--muted)}
-</style>
-</head>
-<body>
+      /* ALGO DETAIL */
+      .adg {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 13px;
+      }
+      @media (max-width: 800px) {
+        .adg {
+          grid-template-columns: 1fr;
+        }
+      }
+      .adc {
+        background: var(--surf);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 15px;
+      }
+      .adc.fb {
+        border-top: 3px solid #4f8ef7;
+      }
+      .adc.bt {
+        border-top: 3px solid #a855f7;
+      }
+      .adc.fc {
+        border-top: 3px solid #22c55e;
+      }
+      .adt {
+        font-size: 0.76rem;
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+      .adtag {
+        font-size: 0.58rem;
+        font-family: var(--mono);
+        color: var(--muted);
+        margin-bottom: 9px;
+      }
+      .adb {
+        font-size: 0.68rem;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .pro-con {
+        margin-top: 9px;
+      }
+      .pro-lbl {
+        font-size: 0.59rem;
+        font-family: var(--mono);
+        margin-bottom: 3px;
+      }
+      .pro-lbl.g {
+        color: var(--green);
+      }
+      .pro-lbl.r {
+        color: var(--red);
+      }
+      .adli {
+        font-size: 0.66rem;
+        color: var(--muted);
+        line-height: 1.75;
+      }
 
-<header>
-  <div class="hlogo">∑</div>
-  <div>
-    <h1>Sudoku · Problema de Satisfacción de Restricciones (CSP)</h1>
-    <p>Proyecto Aplicativo 2 · Introducción a la IA · Pontificia Universidad Javeriana</p>
-  </div>
-  <div class="htag">CSP / Backtracking / FC + MRV</div>
-</header>
+      /* PSEUDOCODE */
+      .pseudo {
+        background: #090d14;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 13px;
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        line-height: 1.85;
+        color: #7a90b0;
+        overflow-x: auto;
+        white-space: pre;
+      }
+      .pk {
+        color: #6b9be8;
+      }
+      .pf {
+        color: #34d399;
+      }
+      .pc {
+        color: #3d4f6a;
+        font-style: italic;
+      }
 
-<nav class="nav">
-  <a class="navp" href="#s0">① Cargar datos</a>
-  <a class="navp" href="#s1">② Algoritmo</a>
-  <a class="navp" href="#s2">③ Visualización</a>
-  <a class="navp" href="#s3">④ Comparación</a>
-  <a class="navp" href="#s4">⑤ Análisis</a>
-  <a class="navp" href="#s5">⑥ Detalle</a>
-  <a class="navp" href="#s6">⑦ Pseudocódigo</a>
-</nav>
+      /* SCROLLBAR*/
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--surf);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border2);
+        border-radius: 3px;
+      }
+    </style>
+  </head>
 
-<div class="sw">
+  <body>
+    <!-- HEADER -->
+    <header>
+      <h1>Problema de Satisfacción de Restricciones</h1>
+      <p>
+        Introducción a la IA
+      </p>
+    </header>
 
-<!-- ══════════════════════════════════════════
-     § 0  CARGAR JSON
-══════════════════════════════════════════ -->
-<div class="slr" id="s0">
-  <div class="sln">0</div>
-  <div class="slt"><div class="st">Cargar Datos del Solver Python</div><div class="ss">Sube el archivo sudokuDatos.json generado por analisis.py para usar las métricas reales</div></div>
-  <div class="slln"></div>
-</div>
+    <!-- NAV CENTRADO -->
+    <nav class="nav">
+      <a class="navp" href="#s0">Cargar datos</a>
+      <a class="navp" href="#s1">Algoritmo</a>
+      <a class="navp" href="#s2">Visualización</a>
+      <a class="navp" href="#s3">Comparación</a>
+      <a class="navp" href="#s4">Detalle</a>
+      <a class="navp" href="#s5">Pseudocódigo</a>
+    </nav>
 
-<div class="g2">
-  <!-- UPLOAD ZONE -->
-  <div class="card">
-    <div class="ct"><b>Fuente</b> de datos</div>
-    <div class="mode-row">
-      <span class="mode-lbl">Modo activo:</span>
-      <button class="mode-btn active" id="modeJsBtn" onclick="setMode('js')">⚙ Calculado en navegador</button>
-      <button class="mode-btn" id="modeJsonBtn" onclick="setMode('json')">📄 Desde sudokuDatos.json</button>
-    </div>
-    <div
-      class="upload-zone"
-      id="dropZone"
-      onclick="document.getElementById('fileInput').click()"
-      ondragover="onDragOver(event)"
-      ondragleave="onDragLeave(event)"
-      ondrop="onDrop(event)"
-    >
-      <div class="upload-icon" id="uploadIcon">📄</div>
-      <div class="upload-lbl" id="uploadLbl">Arrastra sudokuDatos.json aquí</div>
-      <div class="upload-sub" id="uploadSub">o haz clic para seleccionar el archivo</div>
-      <button class="upload-btn" onclick="event.stopPropagation();document.getElementById('fileInput').click()">Seleccionar archivo</button>
-      <input type="file" id="fileInput" accept=".json" style="display:none" onchange="onFileSelect(event)">
-    </div>
-
-    <!-- JSON info rows -->
-    <div class="json-info" id="jsonInfo">
-      <div class="jrow"><span class="jrow-lbl">Archivo cargado</span><span class="jrow-val" id="jFileName">—</span></div>
-      <div class="jrow"><span class="jrow-lbl">Algoritmos</span><span class="jrow-val" id="jAlgos">—</span></div>
-      <div class="jrow"><span class="jrow-lbl">Tablero</span><span class="jrow-val" id="jBoard">—</span></div>
-    </div>
-  </div>
-
-  <!-- HOW TO USE -->
-  <div class="card">
-    <div class="ct"><b>Instrucciones</b> de uso</div>
-    <div style="font-size:.7rem;color:var(--muted);line-height:1.8;font-family:var(--mono)">
-      <div style="color:var(--text);font-weight:700;margin-bottom:8px">Pasos para conectar Python ↔ HTML:</div>
-      <div><span style="color:var(--acc)">1.</span> Ejecuta <span style="color:var(--green)">python sudokuMain.py</span> en tu terminal</div>
-      <div style="margin:4px 0"><span style="color:var(--acc)">2.</span> Se genera <span style="color:var(--green)">sudokuDatos.json</span> en la misma carpeta</div>
-      <div><span style="color:var(--acc)">3.</span> Carga ese archivo en la zona de arriba</div>
-      <div style="margin:4px 0"><span style="color:var(--acc)">4.</span> El visualizador usará los pasos y métricas <b>exactas</b> de tu código Python</div>
-      <div style="margin-top:12px;padding:8px;background:var(--surf);border-radius:6px;border:1px solid var(--border)">
-        Sin archivo JSON, el visualizador calcula los algoritmos internamente en JavaScript (misma lógica).
+    <div class="sw">
+      <!-- CARGAR JSON -->
+      <div class="slr" id="s0">
+        <div class="sln">0</div>
+        <div class="slt">
+          <div class="st">Cargar Datos</div>
+          <div class="ss">
+            Sube el archivo sudokuDatos.json generado por 
+            sudokuMain.py para usar las métricas reales
+          </div>
+        </div>
+        <div class="slln"></div>
       </div>
 
-      <!-- Bug notice -->
-      <div style="margin-top:10px;padding:9px 11px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);border-radius:7px;font-size:.63rem;color:var(--amber)">
-        ⚠ <b>Bug en analisis.py:</b> el lambda de forwardChecking pasa la lista de pasos como dominios.<br>
-        Cambia la línea:<br>
-        <span style="color:#f8a;">  "forwardChecking": lambda t, p: forwardChecking(t, p),</span><br>
-        Por:<br>
-        <span style="color:var(--green)">  "forwardChecking": lambda t, p: forwardChecking(t, pasos=p),</span>
+      <div class="g2">
+        <div class="card">
+          <div class="ct"><b>Fuente de datos</b></div>
+          <div class="mode-row">
+            <span class="mode-lbl">Modo activo:</span>
+            <button
+              class="mode-btn active"
+              id="modeJsBtn"
+              onclick="setMode('js')"
+            >
+              Calculado en navegador
+            </button>
+            <button class="mode-btn" id="modeJsonBtn" onclick="setMode('json')">
+              Desde sudokuDatos.json
+            </button>
+          </div>
+          <div
+            class="upload-zone"
+            id="dropZone"
+            onclick="document.getElementById('fileInput').click()"
+            ondragover="onDragOver(event)"
+            ondragleave="onDragLeave()"
+            ondrop="onDrop(event)"
+          >
+            <div class="upload-icon" id="uploadIcon">📄</div>
+            <div class="upload-lbl" id="uploadLbl">
+              Arrastra sudokuDatos.json aquí
+            </div>
+            <div class="upload-sub" id="uploadSub">
+              o haz clic para seleccionar el archivo
+            </div>
+            <button
+              class="upload-btn"
+              onclick="
+                event.stopPropagation();
+                document.getElementById('fileInput').click();
+              "
+            >
+              Seleccionar archivo
+            </button>
+            <input
+              type="file"
+              id="fileInput"
+              accept=".json"
+              style="display: none"
+              onchange="onFileSelect(event)"
+            />
+          </div>
+          <div class="json-info" id="jsonInfo">
+            <div class="jrow">
+              <span class="jrow-lbl">Archivo</span
+              ><span class="jrow-val" id="jFileName">—</span>
+            </div>
+            <div class="jrow">
+              <span class="jrow-lbl">Algoritmos</span
+              ><span class="jrow-val" id="jAlgos">—</span>
+            </div>
+            <div class="jrow">
+              <span class="jrow-lbl">Tablero</span
+              ><span class="jrow-val" id="jBoard">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="ct"><b>Instrucciones de uso</b></div>
+          <div
+            style="
+              font-size: 0.7rem;
+              color: var(--muted);
+              line-height: 1.85;
+              font-family: var(--mono);
+            "
+          >
+            <div
+              style="color: var(--text); font-weight: 700; margin-bottom: 10px"
+            >
+              Conectar Python - HTML:
+            </div>
+            <div>
+              <span style="color: var(--acc)">1.</span> Ejecuta
+              <span style="color: var(--green)">python sudokuMain.py</span>
+            </div>
+            <div style="margin: 4px 0">
+              <span style="color: var(--acc)">2.</span> Se genera
+              <span style="color: var(--green)">sudokuDatos.json</span> en la
+              misma carpeta
+            </div>
+            <div>
+              <span style="color: var(--acc)">3.</span> Carga ese archivo en la
+              zona de la izquierda
+            </div>
+            <div style="margin: 4px 0">
+              <span style="color: var(--acc)">4.</span> El visualizador usará
+              los pasos y métricas <b>exactas</b> de tu código
+            </div>
+            <div
+              style="
+                margin-top: 14px;
+                padding: 10px 12px;
+                background: var(--surf);
+                border-radius: 7px;
+                border: 1px solid var(--border);
+                font-size: 0.63rem;
+              "
+            >
+              Sin archivo JSON, el visualizador calcula los algoritmos
+              directamente en el navegador con la misma lógica que tu código
+              Python.
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</div>
 
-<!-- ══════════════════════════════════════════
-     § 1  SELECCIÓN DE ALGORITMO
-══════════════════════════════════════════ -->
-<div class="slr" id="s1">
-  <div class="sln">1</div>
-  <div class="slt"><div class="st">Selección de Algoritmo</div><div class="ss">Elige la estrategia CSP a visualizar en el tablero</div></div>
-  <div class="slln"></div>
-</div>
-
-<div class="card">
-  <div class="ct"><b>Estrategia</b> seleccionada</div>
-  <div class="atabs">
-    <button class="abtn active" data-algo="fuerzaBruta" onclick="selAlgo(this)">
-      <span class="an">① Fuerza Bruta</span>
-      <span class="as">Prueba los dígitos 1–9 en cada celda sin verificar<br>restricciones antes de asignar (búsqueda ciega).</span>
-    </button>
-    <button class="abtn" data-algo="backtracking" onclick="selAlgo(this)">
-      <span class="an">② Backtracking Básico</span>
-      <span class="as">Verifica restricciones antes de asignar.<br>Retrocede cuando el dominio se agota.</span>
-    </button>
-    <button class="abtn" data-algo="forwardChecking" onclick="selAlgo(this)">
-      <span class="an">③ BT + FC + MRV</span>
-      <span class="as">Propaga restricciones (Forward Checking)<br>y elige la celda más restringida (MRV).</span>
-    </button>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     § 2  TABLERO + ESTADÍSTICAS
-══════════════════════════════════════════ -->
-<div class="slr" id="s2">
-  <div class="sln">2</div>
-  <div class="slt"><div class="st">Visualización Paso a Paso</div><div class="ss">Animación del proceso de resolución con estadísticas en tiempo real</div></div>
-  <div class="slln"></div>
-</div>
-
-<div class="gc">
-  <div class="card">
-    <div class="ct"><b>Tablero</b> · <span id="boardLbl">Estado inicial</span></div>
-    <div class="bout">
-      <div class="board" id="board"></div>
-      <div class="pw"><div class="pb" id="pb"></div></div>
-      <div class="crow">
-        <button class="btn btn-p" id="btnPlay"  onclick="startAnim()">▶ Resolver</button>
-        <button class="btn"       id="btnPause" onclick="pauseAnim()" disabled>⏸ Pausar</button>
-        <button class="btn"                     onclick="resetBoard()">↺ Reset</button>
-        <button class="btn"                     onclick="toggleEdit()">✎ Editar</button>
+      <!-- SELECCIÓN DE ALGORITMO -->
+      <div class="slr" id="s1">
+        <div class="sln">1</div>
+        <div class="slt">
+          <div class="st">Algoritmo</div>
+          <div class="ss">
+            Elige la estrategia CSP a visualizar en el tablero
+          </div>
+        </div>
+        <div class="slln"></div>
       </div>
-      <div class="srow">
-        <span>Lento</span>
-        <input type="range" id="spd" min="1" max="5" value="3" oninput="updSpd()">
-        <span>Turbo</span>
-        <span id="spdLbl" style="min-width:52px;text-align:right">Normal</span>
+
+      <div class="card">
+        <div class="ct"><b>Estrategia seleccionada</b></div>
+        <div class="atabs">
+          <button
+            class="abtn active"
+            data-algo="fuerzaBruta"
+            onclick="selAlgo(this)"
+          >
+            <span class="an">Fuerza Bruta</span>
+            <span class="as"
+              >Prueba los dígitos 1-9 verificando restricciones<br />antes de
+              asignar. Sin optimización anticipada.</span
+            >
+          </button>
+          <button class="abtn" data-algo="backtracking" onclick="selAlgo(this)">
+            <span class="an">Backtracking Básico</span>
+            <span class="as"
+              >Verifica restricciones antes de asignar.<br />Retrocede cuando el
+              dominio se agota.</span
+            >
+          </button>
+          <button
+            class="abtn"
+            data-algo="forwardChecking"
+            onclick="selAlgo(this)"
+          >
+            <span class="an">BT + FC + MRV</span>
+            <span class="as"
+              >Propaga restricciones (Forward Checking)<br />y elige la celda
+              más restringida (MRV).</span
+            >
+          </button>
+        </div>
       </div>
-      <div id="sbadge" class="sbadge">⏸ Listo para resolver</div>
-      <div id="editHint" style="font-size:.6rem;color:var(--muted);font-family:var(--mono);display:none">
-        Modo edición: clic en celda y escribe un dígito · 0 = vacío
+
+      <!-- TABLERO + ESTADÍSTICAS -->
+      <div class="slr" id="s2">
+        <div class="sln">2</div>
+        <div class="slt">
+          <div class="st">Visualización</div>
+          <div class="ss">
+            Animación del proceso de resolución con estadísticas en tiempo real
+          </div>
+        </div>
+        <div class="slln"></div>
       </div>
-    </div>
-  </div>
 
-  <div style="display:flex;flex-direction:column;gap:13px">
-    <div class="card">
-      <div class="ct"><b>Estadísticas</b> en vivo</div>
-      <div class="sgrid">
-        <div class="sbox"><div class="slbl">Paso actual</div><div class="sval a" id="vStep">0</div></div>
-        <div class="sbox"><div class="slbl">Total pasos</div><div class="sval"   id="vTotal">—</div></div>
-        <div class="sbox"><div class="slbl">Asignaciones</div><div class="sval g" id="vAsgn">0</div></div>
-        <div class="sbox"><div class="slbl">Retrocesos</div><div class="sval am" id="vUndo">0</div></div>
-        <div class="sbox"><div class="slbl">Eficiencia</div><div class="sval a"  id="vEff">—</div></div>
-        <div class="sbox"><div class="slbl">Tiempo (Python)</div><div class="sval" id="vTime">—</div></div>
+      <div class="gc">
+        <!-- BOARD -->
+        <div class="card">
+          <div class="ct">
+            <b>Tablero - <span id="boardLbl">Estado inicial</b></span>
+          </div>
+          <div class="bout">
+            <div class="board" id="board"></div>
+            <div class="pw"><div class="pb" id="pb"></div></div>
+            <div class="crow">
+              <button class="btn btn-p" id="btnPlay" onclick="startAnim()">
+                ▶ Resolver
+              </button>
+              <button class="btn" id="btnPause" onclick="pauseAnim()" disabled>
+                ⏸ Pausar
+              </button>
+              <button class="btn" onclick="resetBoard()">↺ Reset</button>
+              <button class="btn" onclick="toggleEdit()">✎ Editar</button>
+            </div>
+            <div class="srow">
+              <span>Lento</span>
+              <input
+                type="range"
+                id="spd"
+                min="1"
+                max="5"
+                value="3"
+                oninput="updSpd()"
+              />
+              <span>Turbo</span>
+              <span id="spdLbl" style="min-width: 52px; text-align: right"
+                >Normal</span
+              >
+            </div>
+            <div id="sbadge" class="sbadge">⏸ Listo para resolver</div>
+            <div
+              id="editHint"
+              style="
+                font-size: 0.6rem;
+                color: var(--muted);
+                font-family: var(--mono);
+                display: none;
+              "
+            >
+              Modo edición: clic en celda y escribe un dígito (0 = vacío)
+            </div>
+          </div>
+        </div>
+
+        <!-- STATS + LOG -->
+        <div style="display: flex; flex-direction: column; gap: 13px">
+          <div class="card">
+            <div class="ct"><b>Estadísticas en vivo</b></div>
+            <div class="sgrid">
+              <div class="sbox">
+                <div class="slbl">Paso actual</div>
+                <div class="sval a" id="vStep">0</div>
+              </div>
+              <div class="sbox">
+                <div class="slbl">Total pasos</div>
+                <div class="sval" id="vTotal">-</div>
+              </div>
+              <div class="sbox">
+                <div class="slbl">Asignaciones</div>
+                <div class="sval g" id="vAsgn">0</div>
+              </div>
+              <div class="sbox">
+                <div class="slbl">Retrocesos</div>
+                <div class="sval am" id="vUndo">0</div>
+              </div>
+              <div class="sbox">
+                <div class="slbl">Eficiencia</div>
+                <div class="sval a" id="vEff">-</div>
+              </div>
+              <div class="sbox">
+                <div class="slbl">Tiempo (Python)</div>
+                <div class="sval" id="vTime">-</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ct"><b>Registro de pasos</b></div>
+            <div class="log" id="logEl">
+              <div class="le"> Presiona ▶ Resolver para iniciar </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="card">
-      <div class="ct"><b>Registro</b> de pasos</div>
-      <div class="log" id="logEl"><div class="le">— Presiona ▶ Resolver para iniciar —</div></div>
-    </div>
-  </div>
-</div>
 
-<!-- ══════════════════════════════════════════
-     § 3  COMPARACIÓN
-══════════════════════════════════════════ -->
-<div class="slr" id="s3">
-  <div class="sln">3</div>
-  <div class="slt"><div class="st">Comparación de Algoritmos</div><div class="ss">Pasos totales, asignaciones y retrocesos de las tres estrategias</div></div>
-  <div class="slln"></div>
-</div>
+      <!-- COMPARACIÓN -->
+      <div class="slr" id="s3">
+        <div class="sln">3</div>
+        <div class="slt">
+          <div class="st">Comparación de Algoritmos</div>
+          <div class="ss">
+            Pasos totales, asignaciones y retrocesos de las tres estrategias
+          </div>
+        </div>
+        <div class="slln"></div>
+      </div>
 
-<div class="g2">
-  <div class="card">
-    <div class="ct"><b>Pasos totales</b> · menos es mejor · <span id="cmpSrc" style="color:var(--green)">calculado en JS</span></div>
-    <div id="cmpBars"></div>
-  </div>
-  <div class="card">
-    <div class="ct"><b>Tabla</b> de métricas</div>
-    <table class="mt">
-      <thead><tr><th>Algoritmo</th><th>Pasos</th><th>Asignaciones</th><th>Retrocesos</th><th>Eficiencia</th><th>Tiempo</th></tr></thead>
-      <tbody id="mtbody"></tbody>
-    </table>
-  </div>
-</div>
+      <div class="g2">
+        <div class="card">
+          <div class="ct">
+            <b>Pasos totales</b> (menos es mejor)
+            <span id="cmpSrc" style="color: var(--green)">calculado en JS</span>
+          </div>
+          <div id="cmpBars"></div>
+        </div>
+        <div class="card">
+          <div class="ct"><b>Tabla de métricas</b></div>
+          <table class="mt">
+            <thead>
+              <tr>
+                <th>Algoritmo</th>
+                <th>Pasos</th>
+                <th>Asignaciones</th>
+                <th>Retrocesos</th>
+                <th>Eficiencia</th>
+                <th>Tiempo</th>
+              </tr>
+            </thead>
+            <tbody id="mtbody"></tbody>
+          </table>
+        </div>
+      </div>
 
-<!-- ══════════════════════════════════════════
-     § 4  ANÁLISIS
-══════════════════════════════════════════ -->
-<div class="slr" id="s4">
-  <div class="sln">4</div>
-  <div class="slt"><div class="st">Análisis de Resultados</div><div class="ss">Conclusiones para el informe del proyecto</div></div>
-  <div class="slln"></div>
-</div>
+      <!-- DETALLE POR ALGORITMO -->
+      <div class="slr" id="s4">
+        <div class="sln">4</div>
+        <div class="slt">
+          <div class="st">Detalle de cada Algoritmo</div>
+          <div class="ss">
+            Estrategia, ventajas y limitaciones de cada enfoque
+          </div>
+        </div>
+        <div class="slln"></div>
+      </div>
 
-<div class="ahero">
-  <div style="font-size:.62rem;font-family:var(--mono);color:var(--muted);margin-bottom:10px">HALLAZGO PRINCIPAL</div>
-  <div style="font-size:1.05rem;font-weight:700;line-height:1.55;max-width:700px" id="heroText">
-    Carga el JSON o ejecuta una animación para ver el análisis aquí.
-  </div>
-</div>
+      <div class="adg">
+        <div class="adc fb">
+          <div class="adt" style="color: #4f8ef7">Fuerza Bruta</div>
+          <div class="adtag">
+            esValido() antes de asignar
+          </div>
+          <div class="adb">
+            Recorre cada celda vacía en orden de lectura e intenta colocar los
+            dígitos 1-9. Verifica restricciones actuales antes de cada
+            asignación con <code>esValido()</code>. No tiene mecanismo para
+            anticipar conflictos futuros ni para elegir celdas con mayor
+            impacto.
+          </div>
+          <div class="pro-con">
+            <div class="pro-lbl g">✔ Ventajas</div>
+            <div class="adli">
+              · Implementación directa y sencilla<br />· Referencia base de
+              comparación<br />· Siempre encuentra solución si existe
+            </div>
+          </div>
+          <div class="pro-con">
+            <div class="pro-lbl r">✗ Limitaciones</div>
+            <div class="adli">
+              · No anticipa conflictos futuros<br />· Orden de exploración
+              completamente fijo<br />· Muy ineficiente en tableros difíciles
+            </div>
+          </div>
+        </div>
 
-<div class="ig">
-  <div class="ins">
-    <div class="ins-ico">🔁</div>
-    <div class="ins-t">Fuerza Bruta vs Backtracking</div>
-    <div class="ins-b">
-      La Fuerza Bruta en este proyecto asigna <em>sin verificar</em> restricciones antes de colocar el número, explorando combinaciones ciegas. El Backtracking verifica primero con <code>esValido()</code> antes de asignar. En tableros simples las diferencias son mínimas; en tableros difíciles, el Backtracking poda ramas inválidas masivamente antes.
-    </div>
-  </div>
-  <div class="ins">
-    <div class="ins-ico">⚡</div>
-    <div class="ins-t">¿Por qué FC + MRV es superior?</div>
-    <div class="ins-b">
-      <b>Forward Checking</b> propaga cada asignación a vecinos: si un dominio queda vacío, retrocede <em>antes</em> de continuar. La heurística <b>MRV</b> (Minimum Remaining Values) elige la celda con menos opciones — principio <em>fail-first</em> — podando sub-árboles completos sin explorarlos.
-    </div>
-  </div>
-  <div class="ins">
-    <div class="ins-ico">🗺</div>
-    <div class="ins-t">¿Qué otras estrategias existen?</div>
-    <div class="ins-b">
-      <b>AC-3</b> (Arc Consistency) propaga restricciones globalmente antes de buscar. <b>Dancing Links (DLX)</b> modela el Sudoku como exact cover y es muy eficiente en práctica. <b>Algoritmos estocásticos</b> (Simulated Annealing, Algoritmos Genéticos) escalan mejor en problemas masivos pero no garantizan solución única.
-    </div>
-  </div>
-</div>
+        <div class="adc bt">
+          <div class="adt" style="color: #a855f7">Backtracking Básico</div>
+          <div class="adtag">CSP clásico - poda de restricciones actuales</div>
+          <div class="adb">
+            Explota la estructura CSP formalmente: verifica con
+            <code>esValido()</code> antes de cada asignación. Si ningún número
+            del 1-9 es válido en la celda actual, retrocede explícitamente al
+            nivel anterior del árbol de búsqueda y deshace la última asignación.
+          </div>
+          <div class="pro-con">
+            <div class="pro-lbl g">✔ Ventajas</div>
+            <div class="adli">
+              · Estructura CSP formal y clara<br />· Poda ramas inválidas al
+              instante<br />· Base teórica sólida para análisis
+            </div>
+          </div>
+          <div class="pro-con">
+            <div class="pro-lbl r">✗ Limitaciones</div>
+            <div class="adli">
+              · No detecta conflictos futuros<br />· Orden de selección de
+              variable fijo<br />· Puede explorar muchas ramas inútiles
+            </div>
+          </div>
+        </div>
 
-<!-- ══════════════════════════════════════════
-     § 5  DETALLE POR ALGORITMO
-══════════════════════════════════════════ -->
-<div class="slr" id="s5">
-  <div class="sln">5</div>
-  <div class="slt"><div class="st">Detalle de cada Algoritmo</div><div class="ss">Estrategia, ventajas y limitaciones de cada enfoque</div></div>
-  <div class="slln"></div>
-</div>
+        <div class="adc fc">
+          <div class="adt" style="color: #22c55e">BT + FC + MRV</div>
+          <div class="adtag">
+            CSP avanzado (poda anticipada + heurística MRV)
+          </div>
+          <div class="adb">
+            Combina backtracking con dos optimizaciones:
+            <b>Forward Checking</b> propaga cada asignación a vecinos eliminando
+            valores de sus dominios, y <b>MRV</b> selecciona siempre la celda
+            con el dominio más pequeño. Si algún dominio queda vacío al
+            propagar, retrocede antes de continuar.
+          </div>
+          <div class="pro-con">
+            <div class="pro-lbl g">✔ Ventajas</div>
+            <div class="adli">
+              · Detecta conflictos antes de que ocurran<br />· MRV reduce el
+              factor de ramificación<br />· 0 retrocesos en este tablero<br />·
+              86% menos pasos que BT básico
+            </div>
+          </div>
+          <div class="pro-con">
+            <div class="pro-lbl r">✗ Limitaciones</div>
+            <div class="adli">
+              · Mayor complejidad de implementación<br />· Overhead de gestionar
+              los dominios<br />· En tableros triviales puede ser más lento en
+              tiempo real
+            </div>
+          </div>
+        </div>
+      </div>
 
-<div class="adg">
-  <div class="adc fb">
-    <div class="adt" style="color:#4f8ef7">① Fuerza Bruta</div>
-    <div class="adtag">Búsqueda ciega · sin pre-validación</div>
-    <div class="adb">Recorre cada celda vacía e intenta colocar los dígitos 1–9 <b>sin verificar restricciones antes de asignar</b>. El tablero se modifica directamente y se comprueba la inconsistencia al intentar continuar. Prueba todas las combinaciones posibles de forma ciega.</div>
-    <div class="pro-con"><div class="pro-lbl g">✔ Ventajas</div><div class="adli">· Implementación más simple posible<br>· Sirve como referencia base<br>· Siempre encuentra solución si existe</div></div>
-    <div class="pro-con"><div class="pro-lbl r">✗ Limitaciones</div><div class="adli">· Asigna valores inválidos antes de detectar conflicto<br>· Exploración completamente ciega<br>· Ineficiente en tableros difíciles</div></div>
-  </div>
-  <div class="adc bt">
-    <div class="adt" style="color:#a855f7">② Backtracking Básico</div>
-    <div class="adtag">CSP clásico · poda de restricciones actuales</div>
-    <div class="adb">Explota la estructura CSP: verifica con <code>esValido()</code> <b>antes</b> de asignar cada dígito. Solo considera valores que no violan las restricciones actuales de fila, columna y subcuadrícula. Retrocede explícitamente cuando el dominio se agota.</div>
-    <div class="pro-con"><div class="pro-lbl g">✔ Ventajas</div><div class="adli">· Evita asignaciones inválidas<br>· Estructura CSP formal<br>· Poda el árbol con restricciones actuales</div></div>
-    <div class="pro-con"><div class="pro-lbl r">✗ Limitaciones</div><div class="adli">· No detecta conflictos futuros<br>· Orden de selección de variable fijo<br>· Puede explorar muchas ramas inútiles</div></div>
-  </div>
-  <div class="adc fc">
-    <div class="adt" style="color:#22c55e">③ BT + FC + MRV</div>
-    <div class="adtag">CSP avanzado · poda anticipada + heurística</div>
-    <div class="adb">Combina retroceso, propagación de restricciones hacia vecinos (<b>Forward Checking</b>) y selección de la variable más restringida primero (<b>MRV</b>). Detecta fallos futuros antes de que ocurran, minimizando drásticamente el espacio explorado.</div>
-    <div class="pro-con"><div class="pro-lbl g">✔ Ventajas</div><div class="adli">· Detecta conflictos antes de ocurrir<br>· MRV reduce factor de ramificación<br>· Mínimo de retrocesos necesarios<br>· Altamente eficiente</div></div>
-    <div class="pro-con"><div class="pro-lbl r">✗ Limitaciones</div><div class="adli">· Más complejo de implementar<br>· Overhead de propagar dominios<br>· En instancias triviales puede ser más lento en tiempo real</div></div>
-  </div>
-</div>
+      <!-- PSEUDOCÓDIGO -->
+      <div class="slr" id="s5">
+        <div class="sln">5</div>
+        <div class="slt">
+          <div class="st">Pseudocódigo</div>
+          <div class="ss">
+            Refleja fielmente la implementación de algoritmos.py
+          </div>
+        </div>
+        <div class="slln"></div>
+      </div>
 
-<!-- ══════════════════════════════════════════
-     § 6  PSEUDOCÓDIGO
-══════════════════════════════════════════ -->
-<div class="slr" id="s6">
-  <div class="sln">6</div>
-  <div class="slt"><div class="st">Pseudocódigo Formal</div><div class="ss">Referencia algorítmica para el informe escrito</div></div>
-  <div class="slln"></div>
-</div>
-
-<div class="g3">
-  <div class="card">
-    <div class="ct" style="color:#4f8ef7">① Fuerza Bruta <span style="font-size:.55rem">(sin esValido)</span></div>
-<pre class="pseudo"><span class="pk">función</span> <span class="pf">fuerzaBruta</span>(tablero):
-  celda ← primeraVacía(tablero)
+      <div class="g3">
+        <!-- FUERZA BRUTA -->
+        <div class="card">
+          <div class="ct" style="color: #4f8ef7">
+            fuerzaBruta(tablero, pasos)
+          </div>
+          <pre
+            class="pseudo"
+          ><span class="pc"># Búsqueda ciega con poda de restricciones</span>
+<span class="pk">función</span> <span class="pf">fuerzaBruta</span>(tablero, pasos):
+  celda ← encontrarCeldaVacia(tablero)
   <span class="pk">si</span> celda es None:
-    <span class="pk">retornar</span> Verdadero   <span class="pc">← éxito</span>
+    <span class="pk">retornar</span> Verdadero  <span class="pc"># solución encontrada</span>
 
-  (f, c) ← celda
+  fila, columna ← celda
+
   <span class="pk">para</span> numero <span class="pk">en</span> [1 .. 9]:
-    <span class="pc">← asignar SIN verificar restricciones</span>
-    tablero[f][c] ← numero
+    <span class="pk">si</span> esValido(tablero, fila, columna, numero):
+      tablero[fila][columna] ← numero
+      registrar(pasos, "asignar")
 
-    <span class="pk">si</span> fuerzaBruta(tablero):
-      <span class="pk">retornar</span> Verdadero
-
-    tablero[f][c] ← 0   <span class="pc">← deshacer</span>
-
-  <span class="pk">retornar</span> Falso   <span class="pc">← backtrack</span></pre>
-  </div>
-
-  <div class="card">
-    <div class="ct" style="color:#a855f7">② Backtracking Básico</div>
-<pre class="pseudo"><span class="pk">función</span> <span class="pf">backtracking</span>(tablero):
-  celda ← primeraVacía(tablero)
-  <span class="pk">si</span> celda es None:
-    <span class="pk">retornar</span> Verdadero   <span class="pc">← solución</span>
-
-  (f, c) ← celda
-  <span class="pk">para</span> numero <span class="pk">en</span> [1 .. 9]:
-    <span class="pc">← verificar ANTES de asignar</span>
-    <span class="pk">si</span> esValido(tablero, f, c, numero):
-      tablero[f][c] ← numero
-
-      res ← backtracking(tablero)
-      <span class="pk">si</span> res:
+      <span class="pk">si</span> fuerzaBruta(tablero, pasos):
         <span class="pk">retornar</span> Verdadero
 
-      tablero[f][c] ← 0   <span class="pc">← deshacer</span>
+      <span class="pc"># Sub-árbol sin solución → deshacer</span>
+      tablero[fila][columna] ← 0
+      registrar(pasos, "deshacer")
 
-  <span class="pk">retornar</span> Falso</pre>
-  </div>
+  <span class="pk">retornar</span> Falso  <span class="pc"># backtrack</span></pre>
+        </div>
 
-  <div class="card">
-    <div class="ct" style="color:#22c55e">③ BT + FC + MRV</div>
-<pre class="pseudo"><span class="pk">función</span> <span class="pf">forwardChecking</span>(tablero, dom):
-  <span class="pk">si</span> dom vacío: <span class="pk">retornar</span> Verdadero
+        <!-- BACKTRACKING -->
+        <div class="card">
+          <div class="ct" style="color: #a855f7">
+            backtracking(tablero, pasos)
+          </div>
+          <pre
+            class="pseudo"
+          ><span class="pc"># CSP clásico: poda con restricciones actuales</span>
+<span class="pk">función</span> <span class="pf">backtracking</span>(tablero, pasos):
+  celda ← encontrarCeldaVacia(tablero)
+  <span class="pk">si</span> celda es None:
+    <span class="pk">retornar</span> Verdadero  <span class="pc"># solución encontrada</span>
 
-  <span class="pc">← MRV: celda más restringida</span>
-  (f, c) ← minDominio(dom)
+  fila, columna ← celda
 
-  <span class="pk">para</span> valor <span class="pk">en</span> dom[(f, c)]:
-    <span class="pk">si</span> esValido(tablero, f, c, valor):
-      tablero[f][c] ← valor
+  <span class="pk">para</span> numero <span class="pk">en</span> [1 .. 9]:
+    <span class="pk">si</span> esValido(tablero, fila, columna, numero):
+      tablero[fila][columna] ← numero
+      registrar(pasos, "asignar")
 
-      <span class="pc">← propagar a vecinos</span>
-      nd ← forwardCheck(dom, f, c, valor)
+      <span class="pk">si</span> backtracking(tablero, pasos):
+        <span class="pk">retornar</span> Verdadero
 
-      <span class="pk">si</span> nd ≠ None:
-        <span class="pk">si</span> FC(tablero, nd): <span class="pk">retornar</span> Verdadero
+      <span class="pc"># DESHACER y probar siguiente número</span>
+      tablero[fila][columna] ← 0
+      registrar(pasos, "deshacer")
 
-      tablero[f][c] ← 0   <span class="pc">← deshacer</span>
+  <span class="pk">retornar</span> Falso  <span class="pc"># ningún número válido → backtrack</span></pre>
+        </div>
 
-  <span class="pk">retornar</span> Falso</pre>
-  </div>
-</div>
+        <!-- FORWARD CHECKING -->
+        <div class="card">
+          <div class="ct" style="color: #22c55e">
+            forwardChecking(tablero, dominios, pasos)
+          </div>
+          <pre
+            class="pseudo"
+          ><span class="pc"># inicializar dominios en primera llamada</span>
+<span class="pk">si</span> dominios es None:
+  dominios ← inicializarDominios(tablero)
 
-</div><!-- /sw -->
+<span class="pk">si</span> dominios vacío:
+  <span class="pk">retornar</span> Verdadero  <span class="pc"># todas las celdas asignadas</span>
 
-<script>
-// ══════════════════════════════════════════════════════════════════
-//  DATOS DEL TABLERO
-// ══════════════════════════════════════════════════════════════════
-const TI=[
-  [0,0,3,0,2,0,6,0,0],[9,0,0,3,0,5,0,0,1],[0,0,1,8,0,6,4,0,0],
-  [0,0,8,1,0,2,9,0,0],[7,0,0,0,0,0,0,0,8],[0,0,6,7,0,8,2,0,0],
-  [0,0,2,6,0,9,5,0,0],[8,0,0,2,0,3,0,0,9],[0,0,5,0,1,0,3,0,0]
-];
+<span class="pc"># MRV: elegir celda con dominio más pequeño</span>
+fila, columna ← seleccionarMRV(dominios)
 
-// ══════════════════════════════════════════════════════════════════
-//  ESTADO GLOBAL
-// ══════════════════════════════════════════════════════════════════
-let curA='fuerzaBruta',tEdit=TI.map(r=>r.slice()),tCur=TI.map(r=>r.slice()),
-    pasos=[],si=0,tmr=null,running=false,editM=false,selC=null,t0=0;
-let jsonData=null; // datos cargados desde Python
-let useJson=false; // modo activo
+<span class="pk">para</span> valor <span class="pk">en</span> sorted(dominios[(fila, columna)]):
+  <span class="pk">si</span> esValido(tablero, fila, columna, valor):
+    tablero[fila][columna] ← valor
+    registrar(pasos, "asignar")
 
-const SPD={1:500,2:150,3:40,4:8,5:1},SLB={1:'Lento',2:'Suave',3:'Normal',4:'Rápido',5:'Turbo'};
-let delay=40;
+    <span class="pc"># propagar restricciones a celdas vecinas</span>
+    nuevosDominios ← forwardCheck(
+      tablero, dominios, fila, columna, valor)
 
-const COL={fuerzaBruta:'#4f8ef7',backtracking:'#a855f7',forwardChecking:'#22c55e'};
-const NM ={fuerzaBruta:'Fuerza Bruta',backtracking:'Backtracking',forwardChecking:'BT + FC + MRV'};
+    <span class="pk">si</span> nuevosDominios ≠ None:
+      <span class="pc"># ningún dominio vacío → seguir explorando</span>
+      <span class="pk">si</span> forwardChecking(tablero, nuevosDominios, pasos):
+        <span class="pk">retornar</span> Verdadero
 
-// ══════════════════════════════════════════════════════════════════
-//  MODO (JS calculado vs JSON de Python)
-// ══════════════════════════════════════════════════════════════════
-function setMode(m){
-  useJson=(m==='json');
-  document.getElementById('modeJsBtn').classList.toggle('active',!useJson);
-  document.getElementById('modeJsonBtn').classList.toggle('active',useJson);
-  if(useJson && !jsonData){
-    alert('Primero carga el archivo sudokuDatos.json');
-    setMode('js');return;
-  }
-  resetBoard();buildCmp();
-}
+    <span class="pc"># conflicto detectado → deshacer</span>
+    tablero[fila][columna] ← 0
+    registrar(pasos, "deshacer")
 
-// ══════════════════════════════════════════════════════════════════
-//  JSON UPLOAD
-// ══════════════════════════════════════════════════════════════════
-function onDragOver(e){e.preventDefault();document.getElementById('dropZone').classList.add('drag');}
-function onDragLeave(){document.getElementById('dropZone').classList.remove('drag');}
-function onDrop(e){e.preventDefault();document.getElementById('dropZone').classList.remove('drag');const f=e.dataTransfer.files[0];if(f)loadJsonFile(f);}
-function onFileSelect(e){const f=e.target.files[0];if(f)loadJsonFile(f);}
+<span class="pk">retornar</span> Falso  <span class="pc"># backtrack</span>
 
-function loadJsonFile(file){
-  if(!file.name.endsWith('.json')){alert('El archivo debe ser .json');return;}
-  const r=new FileReader();
-  r.onload=e=>{
-    try{
-      const d=JSON.parse(e.target.result);
-      validateAndApplyJson(d,file.name);
-    }catch(err){alert('Error al leer el JSON: '+err.message);}
-  };
-  r.readAsText(file);
-}
+<span class="pc">─────────────────────────────────────────</span>
+<span class="pk">función</span> <span class="pf">forwardCheck</span>(tablero, dominios, fila, columna, valor):
+  nuevos ← copia(dominios)
+  eliminar (fila, columna) de nuevos
 
-function validateAndApplyJson(d,fname){
-  // Validate expected structure from analisis.py
-  if(!d.tablero_inicial||!d.algoritmos){
-    alert('El JSON no tiene el formato esperado de sudokuDatos.json');return;
-  }
+  vecinas ← celdas en misma fila, columna y bloque
 
-  jsonData=d;
+  <span class="pk">para</span> cada vecina <span class="pk">en</span> vecinas:
+    <span class="pk">si</span> vecina <span class="pk">en</span> nuevos:
+      nuevos[vecina].eliminar(valor)
+      <span class="pk">si</span> nuevos[vecina] vacío:
+        <span class="pk">retornar</span> None  <span class="pc"># dominio vacío → fallo anticipado</span>
 
-  // Update board from JSON
-  tEdit=d.tablero_inicial.map(r=>r.slice());
-  tCur=tEdit.map(r=>r.slice());
+  <span class="pk">retornar</span> nuevos</pre>
+        </div>
+      </div>
+    </div>
+    <!-- /sw -->
 
-  // Update upload zone UI
-  const zone=document.getElementById('dropZone');
-  zone.classList.add('loaded');
-  document.getElementById('uploadIcon').textContent='✅';
-  document.getElementById('uploadLbl').textContent='JSON cargado correctamente';
-  document.getElementById('uploadSub').textContent=fname;
+    <!-- JAVASCRIPT -->
+    <script>
+      // TABLERO INICIAL
+      const TI = [
+        [0, 0, 3, 0, 2, 0, 6, 0, 0],
+        [9, 0, 0, 3, 0, 5, 0, 0, 1],
+        [0, 0, 1, 8, 0, 6, 4, 0, 0],
+        [0, 0, 8, 1, 0, 2, 9, 0, 0],
+        [7, 0, 0, 0, 0, 0, 0, 0, 8],
+        [0, 0, 6, 7, 0, 8, 2, 0, 0],
+        [0, 0, 2, 6, 0, 9, 5, 0, 0],
+        [8, 0, 0, 2, 0, 3, 0, 0, 9],
+        [0, 0, 5, 0, 1, 0, 3, 0, 0],
+      ];
 
-  // Show info rows
-  const algos=Object.keys(d.algoritmos).join(', ');
-  const vacías=d.tablero_inicial.flat().filter(x=>x===0).length;
-  document.getElementById('jFileName').textContent=fname;
-  document.getElementById('jAlgos').textContent=algos;
-  document.getElementById('jBoard').textContent=`9×9 · ${vacías} celdas vacías`;
-  document.getElementById('jsonInfo').classList.add('show');
+      // ESTADO GLOBAL
+      let curA = "fuerzaBruta",
+        tEdit = TI.map((r) => r.slice()),
+        tCur = TI.map((r) => r.slice()),
+        pasos = [],
+        si = 0,
+        tmr = null,
+        running = false,
+        editM = false,
+        selC = null,
+        t0 = 0;
+      let jsonData = null,
+        useJson = false;
 
-  // Switch to JSON mode automatically
-  setMode('json');
-  resetBoard();
-  buildCmp();
-}
+      const SPD = { 1: 500, 2: 150, 3: 40, 4: 8, 5: 1 };
+      const SLB = {
+        1: "Lento",
+        2: "Suave",
+        3: "Normal",
+        4: "Rápido",
+        5: "Turbo",
+      };
+      let delay = 40;
 
-// ══════════════════════════════════════════════════════════════════
-//  CSP SOLVERS EN JS (espejo exacto del código Python de Daniel)
-// ══════════════════════════════════════════════════════════════════
+      const COL = {
+        fuerzaBruta: "#4f8ef7",
+        backtracking: "#a855f7",
+        forwardChecking: "#22c55e",
+      };
+      const NM = {
+        fuerzaBruta: "Fuerza Bruta",
+        backtracking: "Backtracking",
+        forwardChecking: "BT + FC + MRV",
+      };
 
-// esValido — mismo orden: fila, columna, subcuadrícula
-function ev(t,f,c,n){
-  if(t[f].includes(n))return false;
-  for(let r=0;r<9;r++)if(t[r][c]===n)return false;
-  const rf=~~(f/3)*3,rc=~~(c/3)*3;
-  for(let r=rf;r<rf+3;r++)for(let cc=rc;cc<rc+3;cc++)if(t[r][cc]===n)return false;
-  return true;
-}
-function pv(t){for(let f=0;f<9;f++)for(let c=0;c<9;c++)if(t[f][c]===0)return[f,c];return null;}
+      // MODO
+      function setMode(m) {
+        useJson = m === "json";
+        document
+          .getElementById("modeJsBtn")
+          .classList.toggle("active", !useJson);
+        document
+          .getElementById("modeJsonBtn")
+          .classList.toggle("active", useJson);
+        if (useJson && !jsonData) {
+          alert("Primero carga sudokuDatos.json");
+          setMode("js");
+          return;
+        }
+        resetBoard();
+        buildCmp();
+      }
 
-// Fuerza Bruta — SIN verificar restricciones antes de asignar (igual que tu código)
-function jsFuerzaBruta(t,p){
-  const cel=pv(t);if(!cel)return true;
-  const[f,c]=cel;
-  for(let n=1;n<=9;n++){
-    t[f][c]=n;
-    p.push({fila:f,columna:c,valor:n,tipo:'asignar',algoritmo:'fuerzaBruta'});
-    if(jsFuerzaBruta(t,p))return true;
-    t[f][c]=0;
-    p.push({fila:f,columna:c,valor:0,tipo:'deshacer',algoritmo:'fuerzaBruta'});
-  }
-  return false;
-}
+      // JSON UPLOAD
+      function onDragOver(e) {
+        e.preventDefault();
+        document.getElementById("dropZone").classList.add("drag");
+      }
+      function onDragLeave() {
+        document.getElementById("dropZone").classList.remove("drag");
+      }
+      function onDrop(e) {
+        e.preventDefault();
+        document.getElementById("dropZone").classList.remove("drag");
+        const f = e.dataTransfer.files[0];
+        if (f) loadJsonFile(f);
+      }
+      function onFileSelect(e) {
+        const f = e.target.files[0];
+        if (f) loadJsonFile(f);
+      }
 
-// Backtracking — CON esValido antes de asignar
-function jsBacktracking(t,p){
-  const cel=pv(t);if(!cel)return true;
-  const[f,c]=cel;
-  for(let n=1;n<=9;n++){
-    if(ev(t,f,c,n)){
-      t[f][c]=n;
-      p.push({fila:f,columna:c,valor:n,tipo:'asignar',algoritmo:'backtracking'});
-      if(jsBacktracking(t,p))return true;
-      t[f][c]=0;
-      p.push({fila:f,columna:c,valor:0,tipo:'deshacer',algoritmo:'backtracking'});
-    }
-  }
-  return false;
-}
+      function loadJsonFile(file) {
+        if (!file.name.endsWith(".json")) {
+          alert("El archivo debe ser .json");
+          return;
+        }
+        const r = new FileReader();
+        r.onload = (e) => {
+          try {
+            validateJson(JSON.parse(e.target.result), file.name);
+          } catch (err) {
+            alert("Error al leer el JSON: " + err.message);
+          }
+        };
+        r.readAsText(file);
+      }
 
-// FC helpers
-function iD(t){const d={};for(let f=0;f<9;f++)for(let c=0;c<9;c++)if(t[f][c]===0){const s=new Set();for(let n=1;n<=9;n++)if(ev(t,f,c,n))s.add(n);d[`${f},${c}`]=s;}return d;}
-function mrv(dom){let b=null,bs=Infinity;for(const k in dom)if(dom[k].size<bs){b=k;bs=dom[k].size;}return b;}
-function fwC(t,dom,f,c,val){
-  const nd={};for(const k in dom)nd[k]=new Set(dom[k]);
-  delete nd[`${f},${c}`];
-  const rf=~~(f/3)*3,rc=~~(c/3)*3,V=new Set();
-  for(let i=0;i<9;i++){V.add(`${f},${i}`);V.add(`${i},${c}`);}
-  for(let r=rf;r<rf+3;r++)for(let cc=rc;cc<rc+3;cc++)V.add(`${r},${cc}`);
-  V.delete(`${f},${c}`);
-  for(const k of V){if(nd[k]){nd[k].delete(val);if(nd[k].size===0)return null;}}
-  return nd;
-}
-// forwardChecking — llamado con pasos= correctamente (no como dominios)
-function jsForwardChecking(t,dom,p){
-  if(!Object.keys(dom).length)return true;
-  const key=mrv(dom);if(!key)return false;
-  const[f,c]=key.split(',').map(Number);
-  for(const val of[...dom[key]].sort()){
-    if(ev(t,f,c,val)){
-      t[f][c]=val;
-      p.push({fila:f,columna:c,valor:val,tipo:'asignar',algoritmo:'forwardChecking'});
-      const nd=fwC(t,dom,f,c,val);
-      if(nd!==null&&jsForwardChecking(t,nd,p))return true;
-      t[f][c]=0;
-      p.push({fila:f,columna:c,valor:0,tipo:'deshacer',algoritmo:'forwardChecking'});
-    }
-  }
-  return false;
-}
+      function validateJson(d, fname) {
+        if (!d.tablero_inicial || !d.algoritmos) {
+          alert("Formato de JSON no reconocido");
+          return;
+        }
+        jsonData = d;
+        tEdit = d.tablero_inicial.map((r) => r.slice());
+        tCur = tEdit.map((r) => r.slice());
 
-function genPasosJS(ti,a){
-  const p=[],t=ti.map(r=>r.slice());
-  if(a==='fuerzaBruta')jsFuerzaBruta(t,p);
-  else if(a==='backtracking')jsBacktracking(t,p);
-  else jsForwardChecking(t,iD(t),p);
-  return p;
-}
+        const zone = document.getElementById("dropZone");
+        zone.classList.add("loaded");
+        document.getElementById("uploadIcon").textContent = "✅";
+        document.getElementById("uploadLbl").textContent =
+          "JSON cargado correctamente";
+        document.getElementById("uploadSub").textContent = fname;
 
-// Get pasos — from JSON if available and mode=json, else compute in JS
-function getPasos(algo){
-  if(useJson&&jsonData&&jsonData.algoritmos[algo]){
-    return jsonData.algoritmos[algo].pasos||[];
-  }
-  return genPasosJS(tEdit,algo);
-}
+        const vacias = d.tablero_inicial.flat().filter((x) => x === 0).length;
+        document.getElementById("jFileName").textContent = fname;
+        document.getElementById("jAlgos").textContent = Object.keys(
+          d.algoritmos,
+        ).join(", ");
+        document.getElementById("jBoard").textContent =
+          `9×9 · ${vacias} celdas vacías`;
+        document.getElementById("jsonInfo").classList.add("show");
 
-function getMetrics(algo){
-  if(useJson&&jsonData&&jsonData.algoritmos[algo]){
-    const d=jsonData.algoritmos[algo];
-    return{
-      pasos:d.pasosTotal,
-      asignaciones:d.asignaciones,
-      retrocesos:d.retrocesos,
-      eficiencia:d['eficiencia%'],
-      tiempo:d.tiempoMS,
-    };
-  }
-  const p=genPasosJS(tEdit,algo);
-  const as=p.filter(x=>x.tipo==='asignar').length;
-  const ud=p.filter(x=>x.tipo==='deshacer').length;
-  return{pasos:p.length,asignaciones:as,retrocesos:ud,eficiencia:p.length>0?Math.round(as/p.length*100):0,tiempo:null};
-}
+        setMode("json");
+        resetBoard();
+        buildCmp();
+      }
 
-// ══════════════════════════════════════════════════════════════════
-//  BOARD RENDER
-// ══════════════════════════════════════════════════════════════════
-function rBoard(est){
-  const el=document.getElementById('board');el.innerHTML='';
-  for(let f=0;f<9;f++)for(let c=0;c<9;c++){
-    const d=document.createElement('div');d.className='cell';
-    d.dataset.f=f;d.dataset.c=c;
-    if(c===2||c===5)d.classList.add('br');
-    if(f===2||f===5)d.classList.add('bb');
-    const o=tEdit[f][c],v=est[f][c];
-    if(o!==0){d.classList.add('fixed');d.textContent=o;}
-    else if(v!==0)d.textContent=v;
-    if(editM&&o===0){d.classList.add('editable');d.addEventListener('click',()=>selEC(f,c));}
-    el.appendChild(d);
-  }
-}
-function cEl(f,c){return document.querySelector(`#board .cell[data-f="${f}"][data-c="${c}"]`)}
-function setCel(f,c,val,tipo){
-  const el=cEl(f,c);if(!el||tEdit[f][c]!==0)return;
-  el.classList.remove('filled','undone','solved');
-  if(tipo==='asignar'){el.textContent=val;el.classList.add('filled');}
-  else{el.textContent='';el.classList.add('undone');setTimeout(()=>el&&el.classList.remove('undone'),400);}
-}
-function markDone(){document.querySelectorAll('#board .cell').forEach(e=>{if(!e.classList.contains('fixed')){e.classList.remove('filled','undone');e.classList.add('solved');}});}
+      // CSP SOLVERS JS
+      function esValido(t, f, c, n) {
+        if (t[f].includes(n)) return false;
+        for (let r = 0; r < 9; r++) if (t[r][c] === n) return false;
+        const rf = ~~(f / 3) * 3,
+          rc = ~~(c / 3) * 3;
+        for (let r = rf; r < rf + 3; r++)
+          for (let cc = rc; cc < rc + 3; cc++) if (t[r][cc] === n) return false;
+        return true;
+      }
+      function encontrarCeldaVacia(t) {
+        for (let f = 0; f < 9; f++)
+          for (let c = 0; c < 9; c++) if (t[f][c] === 0) return [f, c];
+        return null;
+      }
 
-// ══════════════════════════════════════════════════════════════════
-//  CONTROLS
-// ══════════════════════════════════════════════════════════════════
-function selAlgo(btn){
-  document.querySelectorAll('.abtn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');curA=btn.dataset.algo;resetBoard();
-}
-function updSpd(){const v=document.getElementById('spd').value;delay=SPD[v];document.getElementById('spdLbl').textContent=SLB[v];}
+      // fuerzaBruta
+      function jsFuerzaBruta(t, p) {
+        const cel = encontrarCeldaVacia(t);
+        if (!cel) return true;
+        const [f, c] = cel;
+        for (let n = 1; n <= 9; n++) {
+          if (esValido(t, f, c, n)) {
+            t[f][c] = n;
+            p.push({
+              fila: f,
+              columna: c,
+              valor: n,
+              tipo: "asignar",
+              algoritmo: "fuerza_bruta",
+            });
+            if (jsFuerzaBruta(t, p)) return true;
+            t[f][c] = 0;
+            p.push({
+              fila: f,
+              columna: c,
+              valor: 0,
+              tipo: "deshacer",
+              algoritmo: "fuerza_bruta",
+            });
+          }
+        }
+        return false;
+      }
 
-function startAnim(){
-  if(running)return;
-  tCur=tEdit.map(r=>r.slice());t0=performance.now();
-  pasos=getPasos(curA);si=0;
-  // Show time from JSON if available
-  const tm=getMetrics(curA).tiempo;
-  document.getElementById('vTotal').textContent=pasos.length.toLocaleString();
-  document.getElementById('vTime').textContent=tm!=null?tm+' ms':'—';
-  rBoard(tEdit);running=true;
-  document.getElementById('btnPlay').disabled=true;
-  document.getElementById('btnPause').disabled=false;
-  setSt('run','⚙ Resolviendo…');
-  document.getElementById('boardLbl').textContent='Animación en progreso…';
-  sched();
-}
-function sched(){if(!running)return;if(si>=pasos.length){finish();return;}tmr=setTimeout(()=>{apStep(pasos[si]);si++;sched();},delay);}
+      // backtracking
+      function jsBacktracking(t, p) {
+        const cel = encontrarCeldaVacia(t);
+        if (!cel) return true;
+        const [f, c] = cel;
+        for (let n = 1; n <= 9; n++) {
+          if (esValido(t, f, c, n)) {
+            t[f][c] = n;
+            p.push({
+              fila: f,
+              columna: c,
+              valor: n,
+              tipo: "asignar",
+              algoritmo: "backtracking",
+            });
+            if (jsBacktracking(t, p)) return true;
+            t[f][c] = 0;
+            p.push({
+              fila: f,
+              columna: c,
+              valor: 0,
+              tipo: "deshacer",
+              algoritmo: "backtracking",
+            });
+          }
+        }
+        return false;
+      }
 
-function apStep(p){
-  // Support both field name conventions: columna/col, valor/val
-  const fila=p.fila, col=p.columna??p.col, val=p.valor??p.val, tipo=p.tipo;
-  tCur[fila][col]=val; setCel(fila,col,val,tipo);
-  const n=si+1;
-  document.getElementById('vStep').textContent=n.toLocaleString();
-  const as=pasos.slice(0,n).filter(x=>x.tipo==='asignar').length;
-  const ud=pasos.slice(0,n).filter(x=>x.tipo==='deshacer').length;
-  document.getElementById('vAsgn').textContent=as.toLocaleString();
-  document.getElementById('vUndo').textContent=ud.toLocaleString();
-  document.getElementById('vEff').textContent=Math.round(as/n*100)+'%';
-  document.getElementById('pb').style.width=`${(n/pasos.length*100).toFixed(1)}%`;
-  addLog(fila,col,val,tipo);
-}
+      // forwardChecking
+      function inicializarDominios(t) {
+        const d = {};
+        for (let f = 0; f < 9; f++)
+          for (let c = 0; c < 9; c++)
+            if (t[f][c] === 0) {
+              const s = new Set();
+              for (let n = 1; n <= 9; n++) if (esValido(t, f, c, n)) s.add(n);
+              d[`${f},${c}`] = s;
+            }
+        return d;
+      }
+      function seleccionarMRV(dom) {
+        let b = null,
+          bs = Infinity;
+        for (const k in dom)
+          if (dom[k].size < bs) {
+            b = k;
+            bs = dom[k].size;
+          }
+        return b;
+      }
+      function forwardCheck(t, dom, f, c, val) {
+        const nd = {};
+        for (const k in dom) nd[k] = new Set(dom[k]);
+        delete nd[`${f},${c}`];
+        const rf = ~~(f / 3) * 3,
+          rc = ~~(c / 3) * 3,
+          V = new Set();
+        for (let i = 0; i < 9; i++) {
+          V.add(`${f},${i}`);
+          V.add(`${i},${c}`);
+        }
+        for (let r = rf; r < rf + 3; r++)
+          for (let cc = rc; cc < rc + 3; cc++) V.add(`${r},${cc}`);
+        V.delete(`${f},${c}`);
+        for (const k of V) {
+          if (nd[k]) {
+            nd[k].delete(val);
+            if (nd[k].size === 0) return null;
+          }
+        }
+        return nd;
+      }
+      function jsForwardChecking(t, dom, p) {
+        if (!Object.keys(dom).length) return true;
+        const key = seleccionarMRV(dom);
+        if (!key) return false;
+        const [f, c] = key.split(",").map(Number);
+        for (const val of [...dom[key]].sort()) {
+          if (esValido(t, f, c, val)) {
+            t[f][c] = val;
+            p.push({
+              fila: f,
+              columna: c,
+              valor: val,
+              tipo: "asignar",
+              algoritmo: "forward_checking",
+            });
+            const nd = forwardCheck(t, dom, f, c, val);
+            if (nd !== null && jsForwardChecking(t, nd, p)) return true;
+            t[f][c] = 0;
+            p.push({
+              fila: f,
+              columna: c,
+              valor: 0,
+              tipo: "deshacer",
+              algoritmo: "forward_checking",
+            });
+          }
+        }
+        return false;
+      }
 
-function finish(){
-  running=false;clearTimeout(tmr);markDone();
-  setSt('done','✓ Solución encontrada');
-  document.getElementById('btnPlay').disabled=false;
-  document.getElementById('btnPause').disabled=true;
-  document.getElementById('boardLbl').textContent='Sudoku Resuelto ✓';
-  document.getElementById('pb').style.width='100%';
-  const tot=pasos.length,as=pasos.filter(p=>p.tipo==='asignar').length;
-  document.getElementById('vEff').textContent=Math.round(as/tot*100)+'%';
-  addRaw(`<span class="ld">✓ Completado · ${tot.toLocaleString()} pasos · ${as} asignaciones</span>`);
-  updateHero();
-}
+      function genPasosJS(ti, a) {
+        const p = [],
+          t = ti.map((r) => r.slice());
+        if (a === "fuerzaBruta") jsFuerzaBruta(t, p);
+        else if (a === "backtracking") jsBacktracking(t, p);
+        else jsForwardChecking(t, inicializarDominios(t), p);
+        return p;
+      }
 
-function pauseAnim(){if(!running)return;running=false;clearTimeout(tmr);setSt('','⏸ Pausado');document.getElementById('btnPlay').textContent='▶ Continuar';document.getElementById('btnPlay').disabled=false;document.getElementById('btnPause').disabled=true;document.getElementById('btnPlay').onclick=resumeAnim;}
-function resumeAnim(){running=true;document.getElementById('btnPlay').disabled=true;document.getElementById('btnPause').disabled=false;document.getElementById('btnPlay').textContent='▶ Resolver';document.getElementById('btnPlay').onclick=startAnim;setSt('run','⚙ Resolviendo…');sched();}
-function resetBoard(){
-  running=false;clearTimeout(tmr);si=0;pasos=[];
-  tCur=tEdit.map(r=>r.slice());rBoard(tEdit);
-  ['vStep','vAsgn','vUndo'].forEach(i=>document.getElementById(i).textContent='0');
-  ['vTotal','vEff','vTime'].forEach(i=>document.getElementById(i).textContent='—');
-  document.getElementById('pb').style.width='0%';
-  document.getElementById('logEl').innerHTML='<div class="le">— Presiona ▶ Resolver para iniciar —</div>';
-  document.getElementById('btnPlay').disabled=false;
-  document.getElementById('btnPlay').textContent='▶ Resolver';
-  document.getElementById('btnPlay').onclick=startAnim;
-  document.getElementById('btnPause').disabled=true;
-  document.getElementById('boardLbl').textContent='Estado inicial';
-  setSt('','⏸ Listo para resolver');
-}
-function setSt(c,m){const e=document.getElementById('sbadge');e.className='sbadge '+(c||'');e.textContent=m;}
+      function getPasos(algo) {
+        if (useJson && jsonData && jsonData.algoritmos[algo])
+          return jsonData.algoritmos[algo].pasos || [];
+        return genPasosJS(tEdit, algo);
+      }
+      function getMetrics(algo) {
+        if (useJson && jsonData && jsonData.algoritmos[algo]) {
+          const d = jsonData.algoritmos[algo];
+          return {
+            pasos: d.pasosTotal,
+            asignaciones: d.asignaciones,
+            retrocesos: d.retrocesos,
+            eficiencia: d["eficiencia%"],
+            tiempo: d.tiempoMS,
+          };
+        }
+        const p = genPasosJS(tEdit, algo);
+        const as = p.filter((x) => x.tipo === "asignar").length;
+        const ud = p.filter((x) => x.tipo === "deshacer").length;
+        return {
+          pasos: p.length,
+          asignaciones: as,
+          retrocesos: ud,
+          eficiencia: p.length > 0 ? Math.round((as / p.length) * 100) : 0,
+          tiempo: null,
+        };
+      }
 
-// ══════════════════════════════════════════════════════════════════
-//  LOG
-// ══════════════════════════════════════════════════════════════════
-function addLog(f,c,v,tipo){
-  const log=document.getElementById('logEl');
-  if(log.children.length>400)log.removeChild(log.firstChild);
-  const d=document.createElement('div');d.className='le';
-  d.innerHTML=tipo==='asignar'?`<span class="la">▸ [${f+1},${c+1}] ← ${v}</span>`:`<span class="lu">◂ [${f+1},${c+1}] deshacer</span>`;
-  log.appendChild(d);log.scrollTop=log.scrollHeight;
-}
-function addRaw(html){const log=document.getElementById('logEl');const d=document.createElement('div');d.className='le';d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+      // BOARD RENDER
+      function rBoard(est) {
+        const el = document.getElementById("board");
+        el.innerHTML = "";
+        for (let f = 0; f < 9; f++)
+          for (let c = 0; c < 9; c++) {
+            const d = document.createElement("div");
+            d.className = "cell";
+            d.dataset.f = f;
+            d.dataset.c = c;
+            if (c === 2 || c === 5) d.classList.add("br");
+            if (f === 2 || f === 5) d.classList.add("bb");
+            const o = tEdit[f][c],
+              v = est[f][c];
+            if (o !== 0) {
+              d.classList.add("fixed");
+              d.textContent = o;
+            } else if (v !== 0) d.textContent = v;
+            if (editM && o === 0) {
+              d.classList.add("editable");
+              d.addEventListener("click", () => selEC(f, c));
+            }
+            el.appendChild(d);
+          }
+      }
+      function cEl(f, c) {
+        return document.querySelector(
+          `#board .cell[data-f="${f}"][data-c="${c}"]`,
+        );
+      }
+      function setCel(f, c, val, tipo) {
+        const el = cEl(f, c);
+        if (!el || tEdit[f][c] !== 0) return;
+        el.classList.remove("filled", "undone", "solved");
+        if (tipo === "asignar") {
+          el.textContent = val;
+          el.classList.add("filled");
+        } else {
+          el.textContent = "";
+          el.classList.add("undone");
+          setTimeout(() => el && el.classList.remove("undone"), 400);
+        }
+      }
+      function markDone() {
+        document.querySelectorAll("#board .cell").forEach((e) => {
+          if (!e.classList.contains("fixed")) {
+            e.classList.remove("filled", "undone");
+            e.classList.add("solved");
+          }
+        });
+      }
 
-// ══════════════════════════════════════════════════════════════════
-//  COMPARE + HERO
-// ══════════════════════════════════════════════════════════════════
-function buildCmp(){
-  const R={};
-  ['fuerzaBruta','backtracking','forwardChecking'].forEach(a=>{R[a]=getMetrics(a);});
-  const mx=Math.max(...Object.values(R).map(r=>r.pasos));
+      // ANIMATION
+      function selAlgo(btn) {
+        document
+          .querySelectorAll(".abtn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        curA = btn.dataset.algo;
+        resetBoard();
+      }
+      function updSpd() {
+        const v = document.getElementById("spd").value;
+        delay = SPD[v];
+        document.getElementById("spdLbl").textContent = SLB[v];
+      }
 
-  // Source label
-  document.getElementById('cmpSrc').textContent=useJson&&jsonData?'desde Python JSON':'calculado en JS';
-  document.getElementById('cmpSrc').style.color=useJson&&jsonData?'var(--green)':'var(--acc)';
+      function startAnim() {
+        if (running) return;
+        tCur = tEdit.map((r) => r.slice());
+        t0 = performance.now();
+        pasos = getPasos(curA);
+        si = 0;
+        const tm = getMetrics(curA).tiempo;
+        document.getElementById("vTotal").textContent =
+          pasos.length.toLocaleString();
+        document.getElementById("vTime").textContent =
+          tm != null ? tm + " ms" : "—";
+        rBoard(tEdit);
+        running = true;
+        document.getElementById("btnPlay").disabled = true;
+        document.getElementById("btnPause").disabled = false;
+        setSt("run", "⚙ Resolviendo…");
+        document.getElementById("boardLbl").textContent =
+          "Animación en progreso…";
+        sched();
+      }
+      function sched() {
+        if (!running) return;
+        if (si >= pasos.length) {
+          finish();
+          return;
+        }
+        tmr = setTimeout(() => {
+          apStep(pasos[si]);
+          si++;
+          sched();
+        }, delay);
+      }
+      function apStep(p) {
+        // Lee columna con fallback a col
+        const fila = p.fila,
+          col = p.columna ?? p.col,
+          val = p.valor ?? p.val,
+          tipo = p.tipo;
+        tCur[fila][col] = val;
+        setCel(fila, col, val, tipo);
+        const n = si + 1;
+        document.getElementById("vStep").textContent = n.toLocaleString();
+        const as = pasos.slice(0, n).filter((x) => x.tipo === "asignar").length;
+        const ud = pasos
+          .slice(0, n)
+          .filter((x) => x.tipo === "deshacer").length;
+        document.getElementById("vAsgn").textContent = as.toLocaleString();
+        document.getElementById("vUndo").textContent = ud.toLocaleString();
+        document.getElementById("vEff").textContent =
+          Math.round((as / n) * 100) + "%";
+        document.getElementById("pb").style.width =
+          `${((n / pasos.length) * 100).toFixed(1)}%`;
+        addLog(fila, col, val, tipo);
+      }
+      function finish() {
+        running = false;
+        clearTimeout(tmr);
+        markDone();
+        setSt("done", "✓ Solución encontrada");
+        document.getElementById("btnPlay").disabled = false;
+        document.getElementById("btnPause").disabled = true;
+        document.getElementById("boardLbl").textContent = "Sudoku Resuelto ✓";
+        document.getElementById("pb").style.width = "100%";
+        const tot = pasos.length,
+          as = pasos.filter((p) => p.tipo === "asignar").length;
+        document.getElementById("vEff").textContent =
+          Math.round((as / tot) * 100) + "%";
+        addRaw(
+          `<span class="ld">✓ ${tot.toLocaleString()} pasos · ${as} asignaciones</span>`,
+        );
+        updateHero();
+      }
+      function pauseAnim() {
+        if (!running) return;
+        running = false;
+        clearTimeout(tmr);
+        setSt("", "⏸ Pausado");
+        document.getElementById("btnPlay").textContent = "▶ Continuar";
+        document.getElementById("btnPlay").disabled = false;
+        document.getElementById("btnPause").disabled = true;
+        document.getElementById("btnPlay").onclick = resumeAnim;
+      }
+      function resumeAnim() {
+        running = true;
+        document.getElementById("btnPlay").disabled = true;
+        document.getElementById("btnPause").disabled = false;
+        document.getElementById("btnPlay").textContent = "▶ Resolver";
+        document.getElementById("btnPlay").onclick = startAnim;
+        setSt("run", "⚙ Resolviendo…");
+        sched();
+      }
+      function resetBoard() {
+        running = false;
+        clearTimeout(tmr);
+        si = 0;
+        pasos = [];
+        tCur = tEdit.map((r) => r.slice());
+        rBoard(tEdit);
+        ["vStep", "vAsgn", "vUndo"].forEach(
+          (i) => (document.getElementById(i).textContent = "0"),
+        );
+        ["vTotal", "vEff", "vTime"].forEach(
+          (i) => (document.getElementById(i).textContent = "—"),
+        );
+        document.getElementById("pb").style.width = "0%";
+        document.getElementById("logEl").innerHTML =
+          '<div class="le">— Presiona ▶ Resolver para iniciar —</div>';
+        document.getElementById("btnPlay").disabled = false;
+        document.getElementById("btnPlay").textContent = "▶ Resolver";
+        document.getElementById("btnPlay").onclick = startAnim;
+        document.getElementById("btnPause").disabled = true;
+        document.getElementById("boardLbl").textContent = "Estado inicial";
+        setSt("", "⏸ Listo para resolver");
+      }
+      function setSt(c, m) {
+        const e = document.getElementById("sbadge");
+        e.className = "sbadge " + (c || "");
+        e.textContent = m;
+      }
 
-  // Determine best by fewest steps
-  const minP=Math.min(...Object.values(R).map(r=>r.pasos));
+      // LOG 
+      function addLog(f, c, v, tipo) {
+        const log = document.getElementById("logEl");
+        if (log.children.length > 400) log.removeChild(log.firstChild);
+        const d = document.createElement("div");
+        d.className = "le";
+        d.innerHTML =
+          tipo === "asignar"
+            ? `<span class="la">▸ [${f + 1},${c + 1}] ← ${v}</span>`
+            : `<span class="lu">◂ [${f + 1},${c + 1}] deshacer</span>`;
+        log.appendChild(d);
+        log.scrollTop = log.scrollHeight;
+      }
+      function addRaw(html) {
+        const log = document.getElementById("logEl");
+        const d = document.createElement("div");
+        d.className = "le";
+        d.innerHTML = html;
+        log.appendChild(d);
+        log.scrollTop = log.scrollHeight;
+      }
 
-  const bars=document.getElementById('cmpBars');bars.innerHTML='';
-  for(const[k,r]of Object.entries(R)){
-    const pct=mx>0?(r.pasos/mx*100).toFixed(1):0;
-    const isBest=r.pasos===minP;
-    const act=k===curA?'act':'';
-    const bdg=isBest?'<span class="badge bb">MEJOR</span>':r.retrocesos===0&&r.pasos>0?'<span class="badge bm">EFIC</span>':'<span class="badge bn">BASE</span>';
-    const tStr=r.tiempo!=null?r.tiempo+' ms':'—';
-    bars.innerHTML+=`<div class="ci ${act}"><div class="ci-n"><span>${NM[k]} ${bdg}</span><span style="color:${COL[k]}">${r.pasos.toLocaleString()} pasos</span></div><div class="ci-bw"><div class="ci-b" style="width:${pct}%;background:${COL[k]}"></div></div><div class="ci-nums"><span>${r.asignaciones.toLocaleString()} asig.</span><span>${r.retrocesos.toLocaleString()} retroc.</span><span>${r.eficiencia}% efic. · ${tStr}</span></div></div>`;
-  }
+      // COMPARE + HERO
+      function buildCmp() {
+        const R = {};
+        ["fuerzaBruta", "backtracking", "forwardChecking"].forEach((a) => {
+          R[a] = getMetrics(a);
+        });
+        const mx = Math.max(...Object.values(R).map((r) => r.pasos));
+        const minP = Math.min(...Object.values(R).map((r) => r.pasos));
 
-  // Table
-  const tb=document.getElementById('mtbody');tb.innerHTML='';
-  for(const[k,r]of Object.entries(R)){
-    const isBest=r.pasos===minP;
-    const bc=isBest?'bb':r.retrocesos===0&&!isBest?'bm':'bn';
-    const tStr=r.tiempo!=null?r.tiempo+' ms':'—';
-    tb.innerHTML+=`<tr><td><span style="color:${COL[k]};font-weight:700">${NM[k]}</span></td><td><span class="badge ${bc}">${r.pasos.toLocaleString()}</span></td><td>${r.asignaciones.toLocaleString()}</td><td>${r.retrocesos.toLocaleString()}</td><td>${r.eficiencia}%</td><td style="color:var(--muted)">${tStr}</td></tr>`;
-  }
+        document.getElementById("cmpSrc").textContent =
+          useJson && jsonData ? "desde Python JSON" : "calculado en JS";
+        document.getElementById("cmpSrc").style.color =
+          useJson && jsonData ? "var(--green)" : "var(--acc)";
 
-  updateHero(R);
-}
+        // Barras
+        const bars = document.getElementById("cmpBars");
+        bars.innerHTML = "";
+        for (const [k, r] of Object.entries(R)) {
+          const pct = mx > 0 ? ((r.pasos / mx) * 100).toFixed(1) : 0;
+          const isBest = r.pasos === minP;
+          const act = k === curA ? "act" : "";
+          const bdg = isBest
+            ? '<span class="badge bb">MEJOR</span>'
+            : '<span class="badge bn">BASE</span>';
+          const tStr = r.tiempo != null ? r.tiempo + " ms" : "—";
+          bars.innerHTML += `
+      <div class="ci ${act}">
+        <div class="ci-n">
+          <span>${NM[k]} ${bdg}</span>
+          <span style="color:${COL[k]}">${r.pasos.toLocaleString()} pasos</span>
+        </div>
+        <div class="ci-bw"><div class="ci-b" style="width:${pct}%;background:${COL[k]}"></div></div>
+        <div class="ci-nums">
+          <span>${r.asignaciones.toLocaleString()} asig.</span>
+          <span>${r.retrocesos.toLocaleString()} retroc.</span>
+          <span>${r.eficiencia}% efic. · ${tStr}</span>
+        </div>
+      </div>`;
+        }
 
-function updateHero(R){
-  if(!R){
-    const algos=['fuerzaBruta','backtracking','forwardChecking'];
-    R={};algos.forEach(a=>R[a]=getMetrics(a));
-  }
-  const fc=R['forwardChecking'],bt=R['backtracking'],fb=R['fuerzaBruta'];
-  const minP=Math.min(fc.pasos,bt.pasos,fb.pasos);
-  const bestKey=Object.entries(R).sort((a,b)=>a[1].pasos-b[1].pasos)[0][0];
-  const red=bt.pasos>0?Math.round((1-fc.pasos/bt.pasos)*100):0;
-  const src=useJson&&jsonData?'(datos reales de Python)':'(calculado en JS)';
-  document.getElementById('heroText').innerHTML=
-    `El algoritmo <span style="color:var(--green)">${NM[bestKey]}</span> resolvió el sudoku en
-    <span style="color:var(--green)">${R[bestKey].pasos.toLocaleString()} pasos</span> con
-    <span style="color:var(--green)">${R[bestKey].retrocesos} retrocesos</span> —
-    una reducción del <span style="color:var(--green)">${red}%</span> respecto al Backtracking básico. <small style="color:var(--muted)">${src}</small>`;
-}
+        // Tabla
+        const tb = document.getElementById("mtbody");
+        tb.innerHTML = "";
+        for (const [k, r] of Object.entries(R)) {
+          const isBest = r.pasos === minP;
+          const bc = isBest ? "bb" : "bn";
+          const tStr = r.tiempo != null ? r.tiempo + " ms" : "—";
+          tb.innerHTML += `<tr>
+      <td><span style="color:${COL[k]};font-weight:700">${NM[k]}</span></td>
+      <td><span class="badge ${bc}">${r.pasos.toLocaleString()}</span></td>
+      <td>${r.asignaciones.toLocaleString()}</td>
+      <td>${r.retrocesos.toLocaleString()}</td>
+      <td>${r.eficiencia}%</td>
+      <td style="color:var(--muted)">${tStr}</td>
+    </tr>`;
+        }
 
-// ══════════════════════════════════════════════════════════════════
-//  EDIT MODE
-// ══════════════════════════════════════════════════════════════════
-function toggleEdit(){
-  editM=!editM;
-  document.getElementById('editHint').style.display=editM?'block':'none';
-  if(!editM){selC=null;tEdit=tCur.map(r=>r.slice());buildCmp();}
-  resetBoard();
-}
-function selEC(f,c){selC=[f,c];document.querySelectorAll('#board .cell').forEach(e=>e.classList.remove('hl'));const el=cEl(f,c);if(el)el.classList.add('hl');}
-document.addEventListener('keydown',e=>{
-  if(!editM||!selC)return;
-  const[f,c]=selC,n=parseInt(e.key);
-  if(!isNaN(n)&&n>=0&&n<=9){tEdit[f][c]=n;tCur[f][c]=n;rBoard(tEdit);setTimeout(()=>selEC(f,c),0);buildCmp();}
-});
+        updateHero(R);
+      }
 
-// ══════════════════════════════════════════════════════════════════
-//  INIT
-// ══════════════════════════════════════════════════════════════════
-rBoard(TI);updSpd();
-setTimeout(buildCmp,100);
-</script>
-</body>
+      function updateHero(R) {
+        if (!R) {
+          R = {};
+          ["fuerzaBruta", "backtracking", "forwardChecking"].forEach(
+            (a) => (R[a] = getMetrics(a)),
+          );
+        }
+        const fc = R["forwardChecking"],
+          bt = R["backtracking"];
+        const red =
+          bt.pasos > 0 ? Math.round((1 - fc.pasos / bt.pasos) * 100) : 0;
+        const src =
+          useJson && jsonData
+            ? '<small style="color:var(--muted)">(datos reales de Python)</small>'
+            : "";
+        document.getElementById("heroText").innerHTML =
+          `El algoritmo <span style="color:var(--green)">BT + Forward Checking + MRV</span>
+          resolvió el sudoku en <span style="color:var(--green)">${fc.pasos.toLocaleString()} pasos</span>
+          con <span style="color:var(--green)">${fc.retrocesos} retrocesos</span> —
+          una reducción del <span style="color:var(--green)">${red}%</span>
+          respecto al Backtracking básico. ${src}`;
+      }
+
+      // EDIT MODE
+      function toggleEdit() {
+        editM = !editM;
+        document.getElementById("editHint").style.display = editM
+          ? "block"
+          : "none";
+        if (!editM) {
+          selC = null;
+          tEdit = tCur.map((r) => r.slice());
+          buildCmp();
+        }
+        resetBoard();
+      }
+      function selEC(f, c) {
+        selC = [f, c];
+        document
+          .querySelectorAll("#board .cell")
+          .forEach((e) => e.classList.remove("hl"));
+        const el = cEl(f, c);
+        if (el) el.classList.add("hl");
+      }
+      document.addEventListener("keydown", (e) => {
+        if (!editM || !selC) return;
+        const [f, c] = selC,
+          n = parseInt(e.key);
+        if (!isNaN(n) && n >= 0 && n <= 9) {
+          tEdit[f][c] = n;
+          tCur[f][c] = n;
+          rBoard(tEdit);
+          setTimeout(() => selEC(f, c), 0);
+          buildCmp();
+        }
+      });
+
+      // INIT
+      rBoard(TI);
+      updSpd();
+      setTimeout(buildCmp, 100);
+    </script>
+  </body>
 </html>
